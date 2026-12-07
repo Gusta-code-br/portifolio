@@ -112,7 +112,7 @@ def main():
 
         html = bake(pt, en_dict, page)
         html = re.sub(r'<html [^>]*>', f'<html lang="en" data-static-lang="en" data-alt-pt="../{page}.html">', html, count=1)
-        html = re.sub(r'\b(src|href)="assets/', r'\1="../assets/', html)
+        html = re.sub(r'\b(src|href|data-modal-img)="assets/', r'\1="../assets/', html)
         if page == 'index':
             t, d = en_dict['meta.title'], en_dict['meta.desc']
             html = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc_attr(t), html)

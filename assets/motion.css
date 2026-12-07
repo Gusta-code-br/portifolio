@@ -536,7 +536,7 @@ body.cur-hidden .cur-dot, body.cur-hidden .cur-ring { opacity: 0; }
    10. SEÇÃO PROCESSO — narrativa pinned dirigida pelo scroll
    ============================================================= */
 .process { position: relative; }
-.process-track { height: 420vh; }
+.process-track { height: 270vh; }
 .process-sticky {
     position: sticky; top: 0; height: 100vh;
     display: grid; place-items: center; overflow: hidden;

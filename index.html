@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="meta.title">Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)</title>
-    <meta data-i18n-attr="content:meta.desc" name="description" content="Desenvolvedor full-stack pleno. Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e projetos freelance.">
+    <title data-i18n="meta.title">Gustavo Cruz | Engenheiro de Software (PHP, React, Node.js, IA)</title>
+    <meta name="description" data-i18n-attr="content:meta.desc" content="Engenheiro de software pleno. Do problema do cliente ao sistema em produção: sistemas de gestão, integrações e IA aplicada com PHP, React, Node.js, Claude Code e MCP. Disponível para vagas remotas e freelas.">
     <meta name="theme-color" content="#0a0b0f">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0f'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f0f0f8'%3EGC%3C/text%3E%3Ccircle cx='51' cy='46' r='4' fill='%232f6fed'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gustavo Cruz">
-    <meta property="og:title" content="Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)">
-    <meta property="og:description" content="Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e freelas.">
+    <meta property="og:title" content="Gustavo Cruz | Engenheiro de Software (PHP, React, Node.js, IA)">
+    <meta property="og:description" content="Do problema do cliente ao sistema em produção: sistemas, integrações e IA aplicada com Claude Code e MCP. Disponível para vagas remotas e freelas.">
     <meta property="og:image" content="assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -50,7 +50,7 @@
         .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--tag-bg); border: 1px solid var(--tag-border); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; color: var(--accent2); margin-bottom: 1.5rem; }
         .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
-        .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 3.6rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.2rem; }
+        .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 3.1rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.2rem; }
         .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .hero-sub { font-size: 1.15rem; color: var(--muted); line-height: 1.7; margin-bottom: 2.5rem; max-width: 520px; }
         .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -211,6 +211,53 @@
         .term-line.prompt::before { content: '$ '; color: var(--green); }
         @keyframes caret { 50% { opacity: 0; } }
 
+
+        /* ===== REBRAND: hero chips, grade de projetos, modal, engenharia ===== */
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -1.2rem 0 2rem; }
+        .hero-chips span { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent2); background: var(--tag-bg); border: 1px solid var(--tag-border); padding: 0.28rem 0.7rem; border-radius: 6px; }
+        .hero-chips i { margin-right: 0.35rem; font-size: 0.7rem; }
+        .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+        .pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; transition: border-color 0.2s, transform 0.2s; }
+        .pcard:hover { border-color: var(--accent); }
+        .pcard-top { display: flex; align-items: center; justify-content: space-between; }
+        .pcard .proj-icon { width: 42px; height: 42px; font-size: 1.15rem; }
+        .proj-badge.demo { background: rgba(110,168,255,0.12); color: var(--accent2); margin-left: 0; }
+        .proj-badge.active { margin-left: 0; }
+        .pcard-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; line-height: 1.25; }
+        .pcard-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; flex: 1; }
+        .pcard .proj-impact { font-size: 0.8rem; padding: 0.65rem 0.8rem; }
+        .pcard-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+        .btn-main.sm, .btn-ghost.sm { font-size: 0.82rem; padding: 0.5rem 0.95rem; border-radius: 8px; cursor: pointer; font-family: inherit; }
+        button.btn-main { border: 0; }
+        button.btn-main.sm i, .btn-ghost.sm i { font-size: 0.8rem; }
+        .p-chips { display: none; }
+
+        .modal { position: fixed; inset: 0; z-index: 3000; background: rgba(5,6,9,0.82); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .modal[hidden] { display: none; }
+        .modal-box { width: min(1100px, 100%); height: min(760px, 100%); background: var(--surface); border: 1px solid var(--tag-border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px -20px rgba(47,111,237,0.45); }
+        .modal-bar { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
+        .modal-title { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .modal-open { font-size: 0.8rem; color: var(--accent2); text-decoration: none; white-space: nowrap; }
+        .modal-open:hover { text-decoration: underline; }
+        .modal-close { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; }
+        .modal-close:hover { border-color: var(--accent); }
+        .modal-body { flex: 1; min-height: 0; background: var(--bg); }
+        .modal-body iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .modal-body img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        body.modal-open-lock { overflow: hidden; }
+
+        .eng-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; margin-top: 3rem; align-items: start; }
+        .eng-rows { display: flex; flex-direction: column; gap: 1.6rem; }
+        .eng-row { display: flex; gap: 1rem; }
+        .eng-row .eng-icon { flex-shrink: 0; }
+        .eng-row h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .eng-row p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+        .eng-row code { font-family: var(--mono); font-size: 0.82em; color: var(--accent2); background: var(--tag-bg); padding: 0.05em 0.4em; border-radius: 4px; }
+        .eng-split .term { margin-top: 0; position: sticky; top: 6rem; }
+        @media (max-width: 1100px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 960px) { .eng-split { grid-template-columns: 1fr; } .eng-split .term { position: static; } }
+        @media (max-width: 680px) { .proj-grid { grid-template-columns: 1fr; } .hero-chips { margin-top: -1rem; } .modal { padding: 0.6rem; } }
+
         /* EXPERIÊNCIA */
         .timeline { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
         .tl-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; display: grid; grid-template-columns: 160px 1fr; gap: 2rem; }
@@ -273,6 +320,7 @@
         <ul class="nav-links">
             <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
             <li><a href="#projetos" data-i18n="ui.projects">Projetos</a></li>
+            <li><a href="#processo" data-i18n="nav.proc">Entrega</a></li>
             <li><a href="#engenharia" data-i18n="nav.eng">Engenharia</a></li>
             <li><a href="#experiencia" data-i18n="ui.experience">Experiência</a></li>
 
@@ -289,8 +337,9 @@
     <div class="hero-inner">
         <div>
             <div class="hero-badge" data-i18n="hero.badge"><span class="dot"></span>Disponível para vagas remotas e freelas</div>
-            <h1 data-i18n="hero.title">Desenvolvedor full-stack.<br>Sistemas de gestão,<br><em>integrações e automação</em></h1>
-            <p class="hero-sub" data-i18n="hero.sub">Há 5 anos construo sistemas web com PHP, React e Node.js. Hoje sou dev pleno na GDC Tecnologia e mantenho o Automind, um sistema usado por garagens para controlar a preparação de veículos. Moro em Rio Verde (GO) e trabalho remoto.</p>
+            <h1 data-i18n="hero.title">Engenheiro de software.<br>Do problema do cliente<br><em>ao sistema em produção</em></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Há 5 anos transformo problemas reais de negócio em sistemas web, integrações e automações com PHP, React e Node.js. Uso Claude Code e MCP para entregar mais rápido sem abrir mão de segurança nem de código que dá para manter. Sou pleno na GDC Tecnologia, mantenho o Automind e trabalho remoto de Rio Verde (GO).</p>
+            <div class="hero-chips"><span><i class="fas fa-terminal"></i> Claude Code</span><span>MCP</span><span>Security</span><span>DevOps</span><span>Motion</span></div>
             <div class="hero-actions">
                 <a href="https://wa.me/+5564993414479" target="_blank" class="btn-main" data-i18n="hero.cta"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
                 <a href="#projetos" class="btn-ghost" data-i18n="hero.cta2">Ver projetos <i class="fas fa-arrow-right"></i></a>
@@ -302,7 +351,7 @@
             <div class="stat-row">
                 <div class="stat-item"><span class="stat-label" data-i18n="ui.experience">Experiência</span><span class="stat-value accent" data-i18n="hero.statExp">5+ anos</span></div>
                 <div class="stat-item"><span class="stat-label" data-i18n="hero.today">Hoje</span><span class="stat-value green" data-i18n="hero.todayVal">Full-stack pleno · GDC Tecnologia</span></div>
-                <div class="stat-item"><span class="stat-label" data-i18n="hero.focus">Foco</span><span class="stat-value" data-i18n="hero.focusVal">Web, integrações e automação</span></div>
+                <div class="stat-item"><span class="stat-label" data-i18n="hero.focus">Foco</span><span class="stat-value" data-i18n="hero.focusVal">Sistemas, integrações e IA aplicada</span></div>
                 <div class="stat-item"><span class="stat-label" data-i18n="hero.format">Formato</span><span class="stat-value" data-i18n="hero.formatVal">Remoto · vaga ou freela</span></div>
             </div>
             <div class="stack-pills">
@@ -323,7 +372,7 @@
             <div>
                 <div class="sec-label" data-i18n="about.label">Sobre mim</div>
                 <h2 class="sec-title" data-i18n="about.title">Do suporte ao<br>sistema inteiro</h2>
-                <p class="about-text" data-i18n="about.p1">Comecei dando aula de desenvolvimento web, passei pelo suporte técnico e fui pegando cada vez mais código até virar desenvolvedor full-stack. Hoje sou <strong>pleno na GDC Tecnologia</strong>, onde trabalho com PHP (CodeIgniter), React e Inertia.js, do banco de dados à tela.</p>
+                <p class="about-text" data-i18n="about.p1">Comecei dando aula de desenvolvimento web, passei pelo suporte técnico e fui assumindo cada vez mais código, até chegar à engenharia de software: entender o problema, escolher a solução e responder por ela em produção. Hoje sou <strong>pleno na GDC Tecnologia</strong>, com PHP (CodeIgniter), React e Inertia.js, do banco de dados à tela.</p>
                 <p class="about-text" data-i18n="about.p2">Fora do expediente, desenvolvo o <strong>Automind</strong>, sistema que algumas garagens já usam para controlar a preparação dos seminovos, e participo da <strong>VendeUnomas</strong>, plataforma de atendimento e vendas pelo WhatsApp com IA. Os dois estão em produção.</p>
                 <p class="about-text" data-i18n="about.p3">Gosto de trabalhar perto de quem usa o sistema. Os anos dando aula me ensinaram a explicar decisão técnica sem jargão, o que ajuda tanto dentro de um time quanto com cliente de freela.</p>
             </div>
@@ -362,168 +411,115 @@
     <div class="inner">
         <div class="sec-label" data-i18n="ui.projects">Projetos</div>
         <h2 class="sec-title" data-i18n="proj.title">O que eu construí</h2>
-        <p class="sec-desc" data-i18n="proj.desc">Sistemas em produção e algumas demos que dá para abrir e testar.</p>
+        <p class="sec-desc" data-i18n="proj.desc">Sistemas em produção e demos que dá para abrir e testar na hora.</p>
 
-        <div class="proj-featured">
-            <div class="proj-featured-top">
-                <div class="proj-featured-info">
-                    <div style="display:flex;align-items:center;gap:0.7rem;">
-                        <div class="proj-icon"><i class="fas fa-car"></i></div>
-                        <div>
-                            <span class="proj-title">Automind</span>
-                            <span class="proj-badge active" data-i18n="proj.badge">Em produção</span>
+        <div class="proj-grid">
+            <article class="pcard">
+                <div class="pcard-top"><div class="proj-icon"><i class="fas fa-car"></i></div><span class="proj-badge active" data-i18n="proj.badge">Em produção</span></div>
+                <h3 class="pcard-title">Automind</h3>
+                <p class="pcard-desc" data-i18n="pj.automind.desc">Gestão de seminovos em preparação para garagens e revendas: status, prazo e prestador por veículo, com avisos por WhatsApp.</p>
+                <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="pj.automind.impact">Usado por algumas garagens. A loja importa a planilha que já usava e passa a acompanhar tudo em um lugar só.</span></div>
+                <div class="proj-tags"><span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Node.js</span><span class="proj-tag">Prisma</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">PWA</span></div>
+                <div class="pcard-actions">
+                    <button type="button" class="btn-main sm" data-modal-img="assets/automind-preview.jpg" data-modal-link="https://automindcar.com.br" data-i18n="pj.preview"><i class="fas fa-eye"></i> Ver prévia</button>
+                    <a href="https://automindcar.com.br" target="_blank" rel="noopener" class="btn-ghost sm" data-i18n="pj.site"><i class="fas fa-external-link-alt"></i> Visitar site</a>
+                </div>
+            </article>
+            <article class="pcard">
+                <div class="pcard-top"><div class="proj-icon"><i class="fas fa-robot"></i></div><span class="proj-badge active" data-i18n="proj.badge">Em produção</span></div>
+                <h3 class="pcard-title">VendeUnomas</h3>
+                <p class="pcard-desc" data-i18n="pj.vende.desc">Atendimento e vendas pelo WhatsApp Business com agente de IA, agenda no Google Calendar, CRM e pagamentos pela dLocal.</p>
+                <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="pj.vende.impact">Trabalho da arquitetura ao painel, do backend em Node.js ao front em React.</span></div>
+                <div class="proj-tags"><span class="proj-tag">Node.js</span><span class="proj-tag">WhatsApp API</span><span class="proj-tag">GPT-4o</span><span class="proj-tag">React</span><span class="proj-tag">dLocal</span></div>
+                <div class="pcard-actions">
+                    <a href="https://vendeunomas.com" target="_blank" rel="noopener" class="btn-main sm" data-i18n="pj.site"><i class="fas fa-external-link-alt"></i> Visitar site</a>
+                </div>
+            </article>
+            <article class="pcard">
+                <div class="pcard-top"><div class="proj-icon"><i class="fas fa-store"></i></div><span class="proj-badge active" data-i18n="proj.badge">Em produção</span></div>
+                <h3 class="pcard-title">FIS Mobile</h3>
+                <p class="pcard-desc" data-i18n="pj.fis.desc">App Android e iOS para pequenos comércios: entrada de estoque por XML de NF-e, venda com leitor de código de barras e financeiro no celular.</p>
+                <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="pj.fis.impact">Estoque, vendas e financeiro sem precisar de computador no balcão.</span></div>
+                <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">Riverpod</span><span class="proj-tag">NF-e</span><span class="proj-tag" data-i18n="proj.fis.tag1">Código de barras</span></div>
+                <div class="pcard-actions">
+                    <button type="button" class="btn-main sm" data-modal-src="erp-demo.html" data-i18n="pj.demo"><i class="fas fa-play-circle"></i> Ver demo</button>
+                </div>
+            </article>
+            <article class="pcard">
+                <div class="pcard-top"><div class="proj-icon"><i class="fas fa-ticket"></i></div><span class="proj-badge demo" data-i18n="pj.badge.demo">Demo</span></div>
+                <h3 class="pcard-title" data-i18n="pj.mcp.title">MCP · Cupom Fiscal + Mercado Pago</h3>
+                <p class="pcard-desc" data-i18n="pj.mcp.desc">Servidor MCP que liga um agente de IA ao Mercado Pago e a uma impressora fiscal: pedido, pagamento e cupom no mesmo fluxo.</p>
+                <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="pj.mcp.impact">Pedido, pagamento e cupom fiscal sem precisar de alguém no caixa.</span></div>
+                <div class="proj-tags"><span class="proj-tag">MCP</span><span class="proj-tag">Python</span><span class="proj-tag" data-i18n="tag.ia">IA</span><span class="proj-tag">Mercado Pago API</span></div>
+                <div class="pcard-actions">
+                    <button type="button" class="btn-main sm" data-modal-src="mcp-cupom.html" data-i18n="pj.demo"><i class="fas fa-play-circle"></i> Ver demo</button>
+                    <a href="https://github.com/Gusta-code-br/server-mcp" target="_blank" rel="noopener" class="btn-ghost sm" data-i18n="pj.code"><i class="fab fa-github"></i> Código</a>
+                    <a href="https://github.com/Gusta-code-br/python-printerNFE" target="_blank" rel="noopener" class="btn-ghost sm" data-i18n="pj.printer"><i class="fab fa-github"></i> Impressora</a>
+                </div>
+            </article>
+            <article class="pcard">
+                <div class="pcard-top"><div class="proj-icon"><i class="fas fa-calendar-check"></i></div><span class="proj-badge demo" data-i18n="pj.badge.demo">Demo</span></div>
+                <h3 class="pcard-title" data-i18n="pj.clinic.title">MCP · Agendamento para Clínica</h3>
+                <p class="pcard-desc" data-i18n="pj.clinic.desc">Servidor MCP que conecta um agente de IA ao sistema de agendamento de uma clínica: o paciente marca conversando e o horário entra na agenda.</p>
+                <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="pj.clinic.impact">Agendamento fora do horário comercial, sem depender da recepção.</span></div>
+                <div class="proj-tags"><span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag" data-i18n="tag.ia">IA</span><span class="proj-tag" data-i18n="proj.clinic.tag">Integração de sistemas</span></div>
+                <div class="pcard-actions">
+                    <button type="button" class="btn-main sm" data-modal-src="mcp-clinica.html" data-i18n="pj.demo"><i class="fas fa-play-circle"></i> Ver demo</button>
+                    <a href="https://github.com/Gusta-code-br/mcp_quark" target="_blank" rel="noopener" class="btn-ghost sm" data-i18n="pj.code"><i class="fab fa-github"></i> Código</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MODAL DE DEMO ===== -->
+<div class="modal" id="demoModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <div class="modal-bar">
+            <span class="modal-title" id="modalTitle"></span>
+            <a class="modal-open" id="modalOpen" target="_blank" rel="noopener" data-i18n="modal.open">Abrir em nova aba</a>
+            <button type="button" class="modal-close" id="modalClose" aria-label="Fechar"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- ===== PROCESSO — narrativa dirigida pelo scroll ===== -->
+<section class="process" id="processo">
+    <div class="process-track">
+        <div class="process-sticky">
+            <div class="process-inner">
+                <div>
+                    <div class="sec-label" data-i18n="proc.label">Como eu entrego</div>
+                    <h2 class="sec-title" style="margin-bottom:2rem;" data-i18n="proc.title">Do problema do cliente<br>ao sistema rodando</h2>
+                    <div class="process-rail">
+                        <div class="p-step">
+                            <span class="p-num">01</span>
+                            <h4 data-i18n="proc.1h">Entender e desenhar</h4>
+                            <p data-i18n="proc.1p">Antes de escrever código, entendo como o processo funciona hoje: onde trava, quanto custa e o que vale automatizar. Escopo, integrações e prazo combinados antes de começar.</p>
+                        </div>
+                        <div class="p-step">
+                            <span class="p-num">02</span>
+                            <h4 data-i18n="proc.2h">Construir e integrar</h4>
+                            <p data-i18n="proc.2p">Ciclos curtos, com versão navegável desde o início. Claude Code acelera o desenvolvimento com contexto no repositório (CLAUDE.md), e WhatsApp, SEFAZ, pagamentos e IA entram via APIs e servidores MCP.</p>
+                        </div>
+                        <div class="p-step">
+                            <span class="p-num">03</span>
+                            <h4 data-i18n="proc.3h">Colocar no ar e evoluir</h4>
+                            <p data-i18n="proc.3p">Deploy, acompanhamento e suporte, com segurança desde o começo. Depois que o sistema está rodando, os ajustes vêm do uso real.</p>
                         </div>
                     </div>
-                    <p class="proj-desc" data-i18n="proj.automind.desc">Sistema para garagens e revendas controlarem os seminovos que vão para preparação (funilaria, higienização e outros serviços). Cada veículo tem status, prazo e prestador responsável. O prestador atualiza o andamento por um portal próprio, sem precisar de login, e a loja recebe os avisos pelo WhatsApp.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.automind.impact">Usado por algumas garagens. A loja importa a planilha que já usava e passa a acompanhar tudo em um lugar só.</span></div>
-                    <ul class="proj-list">
-                        <li data-i18n="proj.automind.l1">Multi-empresa e multi-loja, com perfis e permissões por módulo</li>
-                        <li data-i18n="proj.automind.l2">Importação de .xlsx com mapeamento de colunas</li>
-                        <li data-i18n="proj.automind.l3">Notas fiscais com cálculo de margem e consulta na SEFAZ com certificado A1</li>
-                        <li data-i18n="proj.automind.l4">Vitrine pública de veículos, relatórios e log de auditoria</li>
-                        <li data-i18n="proj.automind.l5">PWA com notificações push</li>
-                    </ul>
-                    <div class="proj-tags">
-                        <span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Tailwind</span>
-                        <span class="proj-tag">Node.js</span><span class="proj-tag">Prisma</span><span class="proj-tag">PostgreSQL</span>
-                        <span class="proj-tag">WhatsApp Cloud API</span><span class="proj-tag">Vercel</span>
-                    </div>
-                    <a href="https://automindcar.com.br" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.automind.btn">
-                        <i class="fas fa-external-link-alt"></i> Conhecer o Automind
-                    </a>
                 </div>
-                <div class="proj-featured-preview">
-                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="https://automindcar.com.br" target="_blank" class="iframe-overlay-btn" data-i18n="proj.openSite"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
-                    </div>
-                    <img src="assets/automind-preview.jpg" alt="Prévia do site do Automind" data-i18n-attr="alt:proj.automind.alt" loading="lazy" width="1280" height="800">
+                <div class="process-stage">
+                    <div class="p-ring r1"><b></b></div>
+                    <div class="p-ring r2"><b></b></div>
+                    <div class="p-visual"><div class="p-orb"><i class="fas fa-drafting-compass"></i></div></div>
+                    <div class="p-visual"><div class="p-orb"><i class="fas fa-code"></i></div></div>
+                    <div class="p-visual"><div class="p-orb"><i class="fas fa-rocket"></i></div></div>
                 </div>
             </div>
+            <div class="process-bar"><i></i></div>
         </div>
-
-        <div class="proj-featured" style="margin-top:0;">
-            <div class="proj-featured-top">
-                <div class="proj-featured-info">
-                    <div style="display:flex;align-items:center;gap:0.7rem;">
-                        <div class="proj-icon"><i class="fas fa-robot"></i></div>
-                        <div>
-                            <span class="proj-title">VendeUnomas</span>
-                            
-                            <span class="proj-badge active" data-i18n="proj.badge">Em produção</span>
-                        </div>
-                    </div>
-                    <p class="proj-desc" data-i18n="proj.vende.desc">Plataforma de atendimento e vendas pelo WhatsApp Business (API oficial da Meta). Um agente de IA conversa com o cliente, marca horário no Google Calendar e registra tudo num CRM. Também gera landing pages, faz campanhas de recuperação de clientes e recebe pagamentos pela dLocal.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.vende.impact">Em produção. Trabalho na arquitetura e no desenvolvimento, do backend em Node.js ao painel em React.</span></div>
-                    <div class="proj-tags">
-                        <span class="proj-tag">Node.js</span><span class="proj-tag">WhatsApp API Meta</span><span class="proj-tag">GPT-4o</span>
-                        <span class="proj-tag">CRM</span><span class="proj-tag">React</span><span class="proj-tag">dLocal</span><span class="proj-tag">Google Calendar API</span>
-                    </div>
-                    <a href="https://vendeunomas.com" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.vende.btn">
-                        <i class="fas fa-external-link-alt"></i> Visitar site
-                    </a>
-                </div>
-                <div class="proj-featured-preview">
-                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" id="iframeOverlay" data-cur="view" data-cur-label="abrir">
-                        <a href="https://vendeunomas.com" target="_blank" class="iframe-overlay-btn" data-i18n="proj.openSite"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
-                    </div>
-                    <iframe src="https://vendeunomas.com" title="VendeUnomas" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
-                </div>
-            </div>
-        </div>
-
-        <!-- MCP CUPOM FISCAL — iframe landing -->
-        <div class="proj-featured" style="margin-bottom:2rem;">
-            <div class="proj-featured-top">
-                <div class="proj-featured-info">
-                    <div style="display:flex;align-items:center;gap:0.7rem;">
-                        <div class="proj-icon"><i class="fas fa-ticket"></i></div>
-                        <span class="proj-title" data-i18n="proj.mcp.title">MCP · Cupom Fiscal + Mercado Pago</span>
-                    </div>
-                    <p class="proj-desc" data-i18n="proj.mcp.desc">Servidor MCP que liga um agente de IA ao Mercado Pago e a uma impressora fiscal. O cliente faz o pedido pelo chat, paga no checkout transparente e o cupom sai impresso sozinho.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.mcp.impact">Pedido, pagamento e cupom fiscal no mesmo fluxo, sem precisar de alguém no caixa.</span></div>
-                    <div class="proj-tags">
-                        <span class="proj-tag">MCP</span><span class="proj-tag">Python</span><span class="proj-tag" data-i18n="tag.ia">IA</span>
-                        <span class="proj-tag">Mercado Pago API</span><span class="proj-tag" data-i18n="proj.mcp.tag">Impressora Fiscal</span><span class="proj-tag">WhatsApp API</span>
-                    </div>
-                    <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:0.5rem;">
-                        <a href="./mcp-cupom.html" target="_blank" class="btn-main" style="font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.mcp.btn">
-                        <i class="fas fa-play-circle"></i> Ver demo interativa
-                        </a>
-                        <a href="https://github.com/Gusta-code-br/server-mcp" target="_blank" rel="noopener" class="btn-ghost" style="font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.code.server"><i class="fab fa-github"></i> Código do servidor</a>
-                        <a href="https://github.com/Gusta-code-br/python-printerNFE" target="_blank" rel="noopener" class="btn-ghost" style="font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.code.printer"><i class="fab fa-github"></i> Código da impressora</a>
-                    </div>
-                </div>
-                <div class="proj-featured-preview">
-                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="./mcp-cupom.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.mcp.open"><i class="fas fa-play-circle"></i> Abrir demo completa</a>
-                    </div>
-                    <iframe data-i18n-attr="title:proj.mcp.frame" src="./mcp-cupom.html" title="MCP Cupom Fiscal Demo" loading="lazy"></iframe>
-                </div>
-            </div>
-        </div>
-
-        <!-- MCP CLÍNICA — iframe da demo -->
-        <div class="proj-featured" style="margin-bottom:2rem;">
-            <div class="proj-featured-top">
-                <div class="proj-featured-info">
-                    <div style="display:flex;align-items:center;gap:0.7rem;">
-                        <div class="proj-icon"><i class="fas fa-calendar-check"></i></div>
-                        <span class="proj-title" data-i18n="proj.clinic.title">MCP · Agendamento para Clínica</span>
-                    </div>
-                    <p class="proj-desc" data-i18n="proj.clinic.desc">Servidor MCP que conecta um agente de IA ao sistema de agendamento de uma clínica. O paciente marca a consulta conversando, e o horário já entra na agenda interna.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.clinic.impact">Agendamento fora do horário comercial, sem depender da recepção.</span></div>
-                    <div class="proj-tags">
-                        <span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag" data-i18n="tag.ia">IA</span><span class="proj-tag" data-i18n="proj.clinic.tag">Integração de sistemas</span>
-                    </div>
-                    <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:0.5rem;">
-                        <a href="./mcp-clinica.html" target="_blank" class="btn-main" style="font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.mcp.btn">
-                        <i class="fas fa-play-circle"></i> Ver demo interativa
-                        </a>
-                        <a href="https://github.com/Gusta-code-br/mcp_quark" target="_blank" rel="noopener" class="btn-ghost" style="font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.code"><i class="fab fa-github"></i> Ver código</a>
-                    </div>
-                </div>
-                <div class="proj-featured-preview">
-                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="./mcp-clinica.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.mcp.open"><i class="fas fa-play-circle"></i> Abrir demo completa</a>
-                    </div>
-                    <iframe data-i18n-attr="title:proj.clinic.frame" src="./mcp-clinica.html" title="Demo MCP Agendamento para Clínica" loading="lazy"></iframe>
-                </div>
-            </div>
-        </div>
-
-        <!-- ERP MOBILE — iframe landing -->
-        <div class="proj-featured" style="margin-bottom:0;">
-            <div class="proj-featured-top">
-                <div class="proj-featured-info">
-                    <div style="display:flex;align-items:center;gap:0.7rem;">
-                        <div class="proj-icon"><i class="fas fa-store"></i></div>
-                        <div><span class="proj-title" data-i18n="proj.fis.title">FIS Mobile · ERP para Comércio</span><span class="proj-badge active" data-i18n="proj.badge">Em produção</span></div>
-                    </div>
-                    <p class="proj-desc" data-i18n="proj.fis.desc">App Android e iOS para pequenos comércios tocarem a gestão pelo celular. A entrada de mercadoria é feita importando o XML da NF-e de compra, e a venda sai com leitor de código de barras, do orçamento ao pedido faturado.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.fis.impact">Estoque, vendas e financeiro no celular, sem precisar de computador no balcão.</span></div>
-                    <ul class="proj-list">
-                        <li data-i18n="proj.fis.l1">Formação de preço de venda, inclusive em lote</li>
-                        <li data-i18n="proj.fis.l2">Estoque com kardex, contagem física e alerta de estoque mínimo</li>
-                        <li data-i18n="proj.fis.l3">Contas a pagar e receber, com conciliação bancária por extrato OFX/CSV</li>
-                        <li data-i18n="proj.fis.l4">Tributações, formas de pagamento e certificado A1 configuráveis</li>
-                    </ul>
-                    <div class="proj-tags">
-                        <span class="proj-tag">Flutter</span><span class="proj-tag">Riverpod</span><span class="proj-tag">go_router</span>
-                        <span class="proj-tag">NF-e 4.00 (XML)</span><span class="proj-tag" data-i18n="proj.fis.tag1">Código de barras</span><span class="proj-tag" data-i18n="proj.fis.tag2">Persistência local</span>
-                    </div>
-                    <a href="./erp-demo.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.fis.btn">
-                        <i class="fas fa-mobile-alt"></i> Ver demo interativa
-                    </a>
-                </div>
-                <div class="proj-featured-preview">
-                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="./erp-demo.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.fis.open"><i class="fas fa-mobile-alt"></i> Abrir demo completa</a>
-                    </div>
-                    <iframe src="./erp-demo.html" title="FIS Mobile Demo" loading="lazy"></iframe>
-                </div>
-            </div>
-        </div>
-
     </div>
 </section>
 
@@ -532,114 +528,41 @@
     <div class="inner">
         <div class="sec-label" data-i18n="eng.label">Engenharia</div>
         <h2 class="sec-title" data-i18n="eng.title">Além do código</h2>
-        <p class="sec-desc" data-i18n="eng.desc">Segurança, entrega e IA no dia a dia do desenvolvimento, com exemplos do que já existe nos meus projetos.</p>
+        <p class="sec-desc" data-i18n="eng.desc">Claude Code, segurança e entrega fazem parte do trabalho, não são um extra.</p>
 
-        <div class="eng-grid">
-            <div class="eng-card">
-                <div class="eng-head"><div class="eng-icon"><i class="fas fa-shield-alt"></i></div><span class="eng-tag">SECURITY</span></div>
-                <h3 data-i18n="eng.sec.title">Segurança</h3>
-                <ul class="eng-list">
-                    <li data-i18n="eng.sec.1">Certificado digital A1 e assinatura de NF-e na comunicação com a SEFAZ</li>
-                    <li data-i18n="eng.sec.2">Perfis e permissões por módulo, com log de auditoria</li>
-                    <li data-i18n="eng.sec.3">Chaves de API só no servidor, nunca no navegador, com proxy e CORS controlado</li>
-                    <li data-i18n="eng.sec.4">Credenciais em variáveis de ambiente (<code>.env</code>), fora do código</li>
-                </ul>
-            </div>
-            <div class="eng-card">
-                <div class="eng-head"><div class="eng-icon"><i class="fas fa-code-branch"></i></div><span class="eng-tag">DEVOPS</span></div>
-                <h3 data-i18n="eng.dev.title">DevOps e entrega</h3>
-                <ul class="eng-list">
-                    <li data-i18n="eng.dev.1">Git e GitHub no fluxo diário, com branches e histórico de commits claro</li>
-                    <li data-i18n="eng.dev.2">Containers com <code>Docker</code> e <code>docker-compose</code></li>
-                    <li data-i18n="eng.dev.3">Deploy em Vercel e Railway</li>
-                    <li data-i18n="eng.dev.4">PWA com notificações push rodando em produção</li>
-                </ul>
-            </div>
-            <div class="eng-card">
-                <div class="eng-head"><div class="eng-icon"><i class="fas fa-robot"></i></div><span class="eng-tag">AI · CLAUDE CODE</span></div>
-                <h3 data-i18n="eng.ai.title">IA e Claude Code</h3>
-                <ul class="eng-list">
-                    <li data-i18n="eng.ai.1">Claude Code no fluxo de desenvolvimento, com <code>CLAUDE.md</code> e <code>AGENTS.md</code> dando contexto ao agente</li>
-                    <li data-i18n="eng.ai.2">Documentação de arquitetura e plano de execução versionados junto do código</li>
-                    <li data-i18n="eng.ai.3">Servidores MCP ligando agentes de IA a sistemas reais</li>
-                    <li data-i18n="eng.ai.4">Agentes de IA em produção (GPT-4o, WhatsApp Business API)</li>
-                </ul>
-            </div>
-            <div class="eng-card">
-                <div class="eng-head"><div class="eng-icon"><i class="fas fa-wand-magic-sparkles"></i></div><span class="eng-tag">MOTION</span></div>
-                <h3 data-i18n="eng.mo.title">Front-end e motion</h3>
-                <ul class="eng-list">
-                    <li data-i18n="eng.mo.1">Engine de animação própria neste portfólio, em JavaScript puro e sem bibliotecas</li>
-                    <li data-i18n="eng.mo.2">Preloader, split de texto, tilt 3D, rede de partículas e narrativa guiada pelo scroll</li>
-                    <li data-i18n="eng.mo.3">Respeita <code>prefers-reduced-motion</code> e desliga os efeitos pesados quando precisa</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="term" aria-hidden="true">
-            <div class="term-bar"><i></i><i></i><i></i><span>~/gustavo — zsh</span></div>
-            <div class="term-body">
-                <div class="term-line" data-term data-cmd>whoami</div>
-                <div class="term-line" data-term>gustavo · full-stack · php react node</div>
-                <div class="term-line" data-term data-cmd>docker compose up -d</div>
-                <div class="term-line" data-term><span class="ok">✔</span> api  <span class="ok">✔</span> db  <span class="ok">✔</span> web  started</div>
-                <div class="term-line" data-term data-cmd>git push origin main</div>
-                <div class="term-line" data-term><span class="ok">✔</span> deploy triggered</div>
-                <div class="term-line" data-term data-cmd>claude</div>
-                <div class="term-line" data-term>CLAUDE.md <span class="ok">✔</span> loaded · ready</div>
-                <div class="term-line prompt" data-term><span class="term-caret"></span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== PROCESSO — narrativa dirigida pelo scroll ===== -->
-<section class="process" id="processo">
-    <div class="process-track">
-        <div class="process-sticky">
-            <div class="process-inner">
-                <div>
-                    <div class="sec-label" data-i18n="proc.label">Como eu trabalho</div>
-                    <h2 class="sec-title" style="margin-bottom:2rem;" data-i18n="proc.title">Do problema<br>ao sistema rodando</h2>
-                    <div class="process-rail">
-                        <div class="p-step">
-                            <span class="p-num">01</span>
-                            <h4 data-i18n="proc.1h">Entender o negócio</h4>
-                            <p data-i18n="proc.1p">Antes de escrever código, entendo como o processo funciona hoje: onde trava, quanto tempo toma e o que vale a pena automatizar.</p>
-                        </div>
-                        <div class="p-step">
-                            <span class="p-num">02</span>
-                            <h4 data-i18n="proc.2h">Desenhar a solução</h4>
-                            <p data-i18n="proc.2p">Escopo, integrações e prazo combinados antes de começar. Você sabe o que vai receber e quando.</p>
-                        </div>
-                        <div class="p-step">
-                            <span class="p-num">03</span>
-                            <h4 data-i18n="proc.3h">Construir com entregas</h4>
-                            <p data-i18n="proc.3p">Desenvolvimento em ciclos curtos, com versões navegáveis desde o início. Nada de sumir por três meses.</p>
-                        </div>
-                        <div class="p-step">
-                            <span class="p-num">04</span>
-                            <h4 data-i18n="proc.4h">Integrar e validar</h4>
-                            <p data-i18n="proc.4p">WhatsApp, SEFAZ, pagamentos, IA e outras APIs conectados e testados antes de ir para produção.</p>
-                        </div>
-                        <div class="p-step">
-                            <span class="p-num">05</span>
-                            <h4 data-i18n="proc.5h">Colocar no ar e evoluir</h4>
-                            <p data-i18n="proc.5p">Deploy, acompanhamento e suporte. Depois que o sistema está rodando, os ajustes vêm do uso real.</p>
-                        </div>
-                    </div>
+        <div class="eng-split">
+            <div class="eng-rows">
+                <div class="eng-row">
+                    <div class="eng-icon"><i class="fas fa-robot"></i></div>
+                    <div><h3 data-i18n="eng.ai.title">IA e Claude Code</h3><p data-i18n="eng.ai.p">Claude Code com <code>CLAUDE.md</code> e <code>AGENTS.md</code> dando contexto ao agente, arquitetura documentada no repositório, servidores MCP e agentes de IA em produção.</p></div>
                 </div>
-                <div class="process-stage">
-                    <div class="p-ring r1"><b></b></div>
-                    <div class="p-ring r2"><b></b></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-magnifying-glass"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-drafting-compass"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-code"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-plug"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-rocket"></i></div></div>
+                <div class="eng-row">
+                    <div class="eng-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div><h3 data-i18n="eng.sec.title">Segurança</h3><p data-i18n="eng.sec.p">Certificado A1 e assinatura de NF-e, perfis e permissões por módulo, log de auditoria, chaves de API só no servidor e credenciais fora do código.</p></div>
+                </div>
+                <div class="eng-row">
+                    <div class="eng-icon"><i class="fas fa-code-branch"></i></div>
+                    <div><h3 data-i18n="eng.dev.title">DevOps</h3><p data-i18n="eng.dev.p">Git e GitHub no fluxo diário, containers com <code>Docker</code>, deploy em Vercel e Railway e PWA com push em produção.</p></div>
+                </div>
+                <div class="eng-row">
+                    <div class="eng-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <div><h3 data-i18n="eng.mo.title">Motion</h3><p data-i18n="eng.mo.p">Engine de animação própria neste portfólio, em JavaScript puro, que respeita <code>prefers-reduced-motion</code>.</p></div>
                 </div>
             </div>
-            <div class="process-bar"><i></i></div>
+            <div class="term" aria-hidden="true">
+                <div class="term-bar"><i></i><i></i><i></i><span>~/gustavo — zsh</span></div>
+                <div class="term-body">
+                    <div class="term-line" data-term data-cmd>whoami</div>
+                    <div class="term-line" data-term>gustavo · software engineer</div>
+                    <div class="term-line" data-term data-cmd>docker compose up -d</div>
+                    <div class="term-line" data-term><span class="ok">✔</span> api  <span class="ok">✔</span> db  <span class="ok">✔</span> web  started</div>
+                    <div class="term-line" data-term data-cmd>git push origin main</div>
+                    <div class="term-line" data-term><span class="ok">✔</span> deploy triggered</div>
+                    <div class="term-line" data-term data-cmd>claude</div>
+                    <div class="term-line" data-term>CLAUDE.md <span class="ok">✔</span> loaded · ready</div>
+                    <div class="term-line prompt" data-term><span class="term-caret"></span></div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -743,7 +666,7 @@
     </div>
 </section>
 
-<footer><p data-i18n="footer">© 2026 Gustavo Cruz · Desenvolvedor Full-stack · Rio Verde, GO</p></footer>
+<footer><p data-i18n="footer">© 2026 Gustavo Cruz · Engenheiro de Software · Rio Verde, GO</p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script src="assets/i18n.js"></script>
@@ -767,6 +690,32 @@ window.addEventListener('scroll',()=>{
     if(window.scrollY>50){nav.style.borderBottomColor='rgba(47,111,237,0.2)';}
     else{nav.style.borderBottomColor='rgba(255,255,255,0.07)';}
 });
+</script>
+<script>
+// Modal de demo: carrega o iframe só quando abre
+(function(){
+    var m = document.getElementById('demoModal'), body = document.getElementById('modalBody'),
+        title = document.getElementById('modalTitle'), open = document.getElementById('modalOpen'),
+        closeBtn = document.getElementById('modalClose'), last = null;
+    closeBtn.setAttribute('aria-label', I18N.t('modal.close'));
+    function close(){ m.hidden = true; body.innerHTML = ''; document.body.classList.remove('modal-open-lock'); if (last) last.focus(); }
+    document.addEventListener('click', function(e){
+        var b = e.target.closest('[data-modal-src],[data-modal-img]');
+        if (b) {
+            last = b;
+            var card = b.closest('.pcard'), name = card ? card.querySelector('.pcard-title').textContent : '';
+            var src = b.getAttribute('data-modal-src'), img = b.getAttribute('data-modal-img');
+            body.innerHTML = '';
+            if (src) { var f = document.createElement('iframe'); f.src = src; f.title = name; body.appendChild(f); open.href = src; }
+            else { var i = document.createElement('img'); i.src = img; i.alt = name; body.appendChild(i); open.href = b.getAttribute('data-modal-link') || img; }
+            title.textContent = name;
+            m.hidden = false; document.body.classList.add('modal-open-lock'); closeBtn.focus();
+            return;
+        }
+        if (e.target === m || e.target.closest('#modalClose')) close();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) close(); });
+})();
 </script>
 <script>
 // Contador de visitas: 1 registro por sessão. Só funciona com o server.js (em hospedagem estática falha em silêncio).

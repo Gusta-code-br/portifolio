@@ -232,7 +232,8 @@
             ['.hero-card',                'scale', 0],
             ['.process-rail',             'left',  0],
             ['.process-stage',            'scale', 0],
-            ['.eng-card',                 'up',    0],
+            ['.pcard',                    'up',    0],
+            ['.eng-row',                  'up',    0],
             ['.term',                     'scale', 0],
             ['footer .inner, footer',     'up',    0]
         ];
@@ -263,7 +264,7 @@
         });
 
         // Cards com tilt/spotlight
-        $$('.proj-featured, .channel-item, .stat-item, .path-card, .eng-card').forEach(c => c.classList.add('fx-card'));
+        $$('.proj-featured, .pcard, .channel-item, .stat-item, .path-card').forEach(c => c.classList.add('fx-card'));
 
         const targets = $$('[data-reveal], [data-clip], [data-split="done"]');
         if (!('IntersectionObserver' in window)) {

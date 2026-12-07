@@ -2,10 +2,10 @@
 I18N.add({
     "pt": {
         "meta.title": "Gustavo Cruz — Currículo",
-        "role": "Desenvolvedor Full-stack · PHP, React, Node.js",
+        "role": "Engenheiro de Software · PHP, React, Node.js, IA",
         "loc": "Rio Verde, GO · Remoto",
         "h.summary": "Resumo",
-        "summary": "Desenvolvedor full-stack pleno com 5 anos de experiência em sistemas de gestão, integrações e automação. Trabalho do banco de dados à interface com PHP (CodeIgniter), React, Inertia.js, Node.js e PostgreSQL. Mantenho o Automind e participo da VendeUnomas, ambos em produção. Disponível para vagas remotas e projetos freelance.",
+        "summary": "Engenheiro de software pleno com 5 anos de experiência transformando problemas de negócio em sistemas de gestão, integrações e automações, do banco de dados à interface, com PHP (CodeIgniter), React, Inertia.js, Node.js e PostgreSQL. Uso Claude Code e MCP no desenvolvimento. Mantenho o Automind e participo da VendeUnomas, ambos em produção. Disponível para vagas remotas e projetos freelance.",
         "h.exp": "Experiência",
         "e1.h": "Desenvolvedor Full-stack Pleno · GDC Tecnologia",
         "e1.d": "2025 – Atual",
@@ -32,10 +32,10 @@ I18N.add({
     },
     "en": {
         "meta.title": "Gustavo Cruz — Resume",
-        "role": "Full-stack Developer · PHP, React, Node.js",
+        "role": "Software Engineer · PHP, React, Node.js, AI",
         "loc": "Rio Verde, GO, Brazil · Remote",
         "h.summary": "Summary",
-        "summary": "Mid-level full-stack developer with 5 years of experience in management systems, integrations and automation. I work from the database to the interface with PHP (CodeIgniter), React, Inertia.js, Node.js and PostgreSQL. I maintain Automind and take part in VendeUnomas, both in production. Available for remote roles and freelance projects.",
+        "summary": "Mid-level software engineer with 5 years of experience turning business problems into management systems, integrations and automations, from the database to the interface, with PHP (CodeIgniter), React, Inertia.js, Node.js and PostgreSQL. I use Claude Code and MCP in development. I maintain Automind and take part in VendeUnomas, both in production. Available for remote roles and freelance projects.",
         "h.exp": "Experience",
         "e1.h": "Mid-level Full-stack Developer · GDC Tecnologia",
         "e1.d": "2025 – Present",
