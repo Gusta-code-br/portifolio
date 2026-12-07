@@ -118,7 +118,12 @@ I18N.add({
         "form.error": "Erro, tente de novo",
         "ui.view": "ver",
         "ui.top": "Voltar ao topo",
-        "ui.loading": "CARREGANDO"
+        "ui.loading": "CARREGANDO",
+        "hero.cv": "<i class=\"fas fa-download\"></i> Baixar CV",
+        "hero.cvHref": "assets/cv-gustavo-cruz-pt.pdf",
+        "proj.automind.alt": "Prévia do site do Automind",
+        "proj.clinic.frame": "Demo MCP Agendamento para Clínica",
+        "tag.ia": "IA"
     },
     "en": {
         "meta.title": "Gustavo Cruz | Full-stack Developer (PHP, React, Node.js)",
@@ -238,6 +243,11 @@ I18N.add({
         "form.error": "Error, try again",
         "ui.view": "view",
         "ui.top": "Back to top",
-        "ui.loading": "LOADING"
+        "ui.loading": "LOADING",
+        "hero.cv": "<i class=\"fas fa-download\"></i> Download CV",
+        "hero.cvHref": "assets/cv-gustavo-cruz-en.pdf",
+        "proj.automind.alt": "Automind website preview",
+        "proj.clinic.frame": "MCP Clinic Scheduling Demo",
+        "tag.ia": "AI"
     }
 });

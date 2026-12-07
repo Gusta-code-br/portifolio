@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.title">Gustavo Cruz — Currículo</title>
+    <style>
+        @page { size: A4; margin: 12mm 14mm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; color: #1a1d26; font-size: 10pt; line-height: 1.45; max-width: 800px; margin: 0 auto; padding: 24px; }
+        header { border-bottom: 2px solid #2f6fed; padding-bottom: 10px; margin-bottom: 14px; }
+        h1 { font-size: 24pt; letter-spacing: -0.02em; line-height: 1.1; }
+        .role { color: #2f6fed; font-weight: 700; font-size: 12pt; margin-top: 2px; }
+        .contacts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 9pt; color: #444b5c; }
+        h2 { font-size: 9pt; letter-spacing: 0.14em; text-transform: uppercase; color: #2f6fed; margin: 14px 0 6px; border-bottom: 1px solid #e3e6ee; padding-bottom: 3px; }
+        p { margin-bottom: 4px; }
+        .item { margin-bottom: 9px; break-inside: avoid; }
+        .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .item h3 { font-size: 10.5pt; }
+        .date { color: #5b6275; font-size: 9pt; white-space: nowrap; }
+        .sub { color: #5b6275; font-size: 9.5pt; margin-bottom: 2px; }
+        ul { padding-left: 16px; }
+        li { margin-bottom: 2px; }
+        .skills p strong { color: #1a1d26; }
+        .muted { color: #5b6275; }
+        a { color: inherit; text-decoration: none; }
+        @media print { body { padding: 0; max-width: none; font-size: 9.5pt; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Gustavo Cruz</h1>
+    <div class="role" data-i18n="role">Desenvolvedor Full-stack · PHP, React, Node.js</div>
+    <div class="contacts">
+        <span data-i18n="loc">Rio Verde, GO · Remoto</span>
+        <span>gustavo.cruz2109@gmail.com</span>
+        <span>+55 (64) 99341-4479</span>
+        <span>github.com/Gusta-code-br</span>
+        <span>linkedin.com/in/gustavo-henrique-rodrigues-da-cruz-093aaa21a</span>
+    </div>
+</header>
+
+<h2 data-i18n="h.summary">Resumo</h2>
+<p data-i18n="summary">Desenvolvedor full-stack pleno com 5 anos de experiência em sistemas de gestão, integrações e automação. Trabalho do banco de dados à interface com PHP (CodeIgniter), React, Inertia.js, Node.js e PostgreSQL. Mantenho o Automind e participo da VendeUnomas, ambos em produção. Disponível para vagas remotas e projetos freelance.</p>
+
+<h2 data-i18n="h.exp">Experiência</h2>
+<div class="item">
+    <div class="row"><h3 data-i18n="e1.h">Desenvolvedor Full-stack Pleno · GDC Tecnologia</h3><span class="date" data-i18n="e1.d">2025 – Atual</span></div>
+    <p data-i18n="e1.p">Desenvolvo e mantenho sistemas web em PHP com CodeIgniter, com telas em React via Inertia.js, JavaScript, Tailwind e Bootstrap, do banco (PostgreSQL e MySQL) até a interface.</p>
+</div>
+<div class="item">
+    <div class="row"><h3 data-i18n="e2.h">Desenvolvedor Full-stack · VendeUnomas</h3><span class="date" data-i18n="e2.d">2024 – Atual</span></div>
+    <p data-i18n="e2.p">Arquitetura e desenvolvimento da plataforma: atendimento com IA pelo WhatsApp Business (API oficial da Meta), CRM, recuperação de clientes e gerador de landing pages. Em paralelo, projetos próprios e freelas, como o Automind e integrações MCP com IA.</p>
+</div>
+<div class="item">
+    <div class="row"><h3 data-i18n="e3.h">Desenvolvedor &amp; Analista de Suporte · Empresa de Software, Setor Público (GO)</h3><span class="date">2022 – 2024</span></div>
+    <p data-i18n="e3.p">Sistemas para órgãos públicos, incluindo controle de processos e um sistema de ordens de serviço com rastreamento em tempo real pelo Google Maps. Também suporte, manutenção de banco de dados e treinamento de usuários.</p>
+</div>
+<div class="item">
+    <div class="row"><h3 data-i18n="e4.h">Professor de Desenvolvimento Web · Enjoy – Inglês Profissionalizante</h3><span class="date">2020 – 2022</span></div>
+    <p data-i18n="e4.p">Aulas de desenvolvimento web para turmas iniciantes e intermediárias, com material didático próprio e projetos práticos.</p>
+</div>
+
+<h2 data-i18n="h.proj">Projetos</h2>
+<div class="item">
+    <h3>Automind <span class="muted" data-i18n="p1.s">· em produção · automindcar.com.br</span></h3>
+    <p data-i18n="p1.p">Sistema para garagens e revendas controlarem seminovos em preparação: status, prazo e prestador por veículo, portal do prestador sem login e avisos por WhatsApp. Multi-empresa, importação de .xlsx, notas fiscais com consulta na SEFAZ (certificado A1) e PWA com push. React, TypeScript, Node.js, Prisma, PostgreSQL.</p>
+</div>
+<div class="item">
+    <h3>VendeUnomas <span class="muted" data-i18n="p2.s">· em produção · vendeunomas.com</span></h3>
+    <p data-i18n="p2.p">Atendimento e vendas pelo WhatsApp Business com agente de IA, agenda no Google Calendar, CRM, landing pages e pagamentos pela dLocal. Node.js, React, GPT-4o.</p>
+</div>
+<div class="item">
+    <h3 data-i18n="p3.h">FIS Mobile · ERP para Comércio <span class="muted">· em produção</span></h3>
+    <p data-i18n="p3.p">App Android e iOS para gestão de pequenos comércios: entrada de estoque por XML de NF-e, venda com leitor de código de barras, contas a pagar e receber com conciliação OFX/CSV. Flutter.</p>
+</div>
+<div class="item">
+    <h3 data-i18n="p4.h">Servidores MCP <span class="muted">· cupom fiscal + Mercado Pago e agendamento para clínica</span></h3>
+    <p data-i18n="p4.p">Integrações que ligam agentes de IA a sistemas reais: pedido, pagamento e cupom fiscal no mesmo fluxo, e agendamento de consultas feito por conversa. Python e Node.js.</p>
+</div>
+
+<h2 data-i18n="h.skills">Habilidades</h2>
+<div class="skills">
+    <p data-i18n="s1"><strong>No dia a dia:</strong> PHP / CodeIgniter, React, Inertia.js, JavaScript / TypeScript, Node.js / Express, Tailwind, Bootstrap, PostgreSQL, MySQL, Prisma, Git / GitHub.</p>
+    <p data-i18n="s2"><strong>Já trabalhei com:</strong> Python, Flutter, Java, WhatsApp Cloud API, MCP / OpenAI, NF-e / SEFAZ, Google Maps API, PWA / Web Push.</p>
+</div>
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n/cv.js"></script>
+</body>
+</html>

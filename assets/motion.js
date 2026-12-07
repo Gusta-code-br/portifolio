@@ -482,9 +482,12 @@
        12. PRELOADER
     ========================================================= */
     function preloader(done) {
-        // Troca de idioma recarrega a página: nesse caso não repete a cortina.
+        // Troca de idioma e recarregamentos não repetem a cortina.
         const switching = window.I18N && I18N.consumeSwitchFlag();
-        if (REDUCED || switching) { done(); return; }
+        // A cortina aparece só na primeira visita da sessão
+        let seen = false;
+        try { seen = sessionStorage.getItem('preloaded') === '1'; sessionStorage.setItem('preloaded', '1'); } catch (e) {}
+        if (REDUCED || switching || seen) { done(); return; }
         const pre = el('div', 'preloader');
         const mark = 'GUSTAVO'.split('').map((c, i) =>
             `<span style="animation-delay:${i * .05}s">${c}</span>`).join('') +

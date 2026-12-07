@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="meta.title">Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)</title>
     <meta data-i18n-attr="content:meta.desc" name="description" content="Desenvolvedor full-stack pleno. Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e projetos freelance.">
+    <meta name="theme-color" content="#0a0b0f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0f'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f0f0f8'%3EGC%3C/text%3E%3Ccircle cx='51' cy='46' r='4' fill='%232f6fed'/%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gustavo Cruz">
+    <meta property="og:title" content="Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)">
+    <meta property="og:description" content="Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e freelas.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="assets/og-image.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -99,6 +110,7 @@
         .proj-featured-top { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
         .proj-featured-info { padding: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
         .proj-featured-preview { border-left: 1px solid var(--border); background: var(--bg); overflow: hidden; position: relative; min-height: 380px; }
+        .proj-featured-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
         .proj-featured-preview iframe { width: 100%; height: 100%; border: none; transform-origin: top left; }
         .iframe-overlay { position: absolute; inset: 0; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(10,11,15,0.5); transition: opacity 0.3s; }
         .iframe-overlay:hover { background: rgba(10,11,15,0.2); }
@@ -237,6 +249,7 @@
             <div class="hero-actions">
                 <a href="https://wa.me/+5564993414479" target="_blank" class="btn-main" data-i18n="hero.cta"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
                 <a href="#projetos" class="btn-ghost" data-i18n="hero.cta2">Ver projetos <i class="fas fa-arrow-right"></i></a>
+                <a href="assets/cv-gustavo-cruz-pt.pdf" download class="btn-ghost" data-i18n="hero.cv" data-i18n-attr="href:hero.cvHref"><i class="fas fa-download"></i> Baixar CV</a>
             </div>
         </div>
         <div class="hero-card">
@@ -338,7 +351,7 @@
                     <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
                         <a href="https://automindcar.com.br" target="_blank" class="iframe-overlay-btn" data-i18n="proj.openSite"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
                     </div>
-                    <iframe src="https://automindcar.com.br" title="Automind" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+                    <img src="assets/automind-preview.jpg" alt="Prévia do site do Automind" data-i18n-attr="alt:proj.automind.alt" loading="lazy" width="1280" height="800">
                 </div>
             </div>
         </div>
@@ -384,7 +397,7 @@
                     <p class="proj-desc" data-i18n="proj.mcp.desc">Servidor MCP que liga um agente de IA ao Mercado Pago e a uma impressora fiscal. O cliente faz o pedido pelo chat, paga no checkout transparente e o cupom sai impresso sozinho.</p>
                     <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.mcp.impact">Pedido, pagamento e cupom fiscal no mesmo fluxo, sem precisar de alguém no caixa.</span></div>
                     <div class="proj-tags">
-                        <span class="proj-tag">MCP</span><span class="proj-tag">Python</span><span class="proj-tag">IA</span>
+                        <span class="proj-tag">MCP</span><span class="proj-tag">Python</span><span class="proj-tag" data-i18n="tag.ia">IA</span>
                         <span class="proj-tag">Mercado Pago API</span><span class="proj-tag" data-i18n="proj.mcp.tag">Impressora Fiscal</span><span class="proj-tag">WhatsApp API</span>
                     </div>
                     <a href="./mcp-cupom.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.mcp.btn">
@@ -400,9 +413,9 @@
             </div>
         </div>
 
-        <!-- MCP CLÍNICA — card simples (sem landing própria ainda) -->
+        <!-- MCP CLÍNICA — iframe da demo -->
         <div class="proj-featured" style="margin-bottom:2rem;">
-            <div class="proj-featured-top" style="grid-template-columns:1fr;">
+            <div class="proj-featured-top">
                 <div class="proj-featured-info">
                     <div style="display:flex;align-items:center;gap:0.7rem;">
                         <div class="proj-icon"><i class="fas fa-calendar-check"></i></div>
@@ -411,8 +424,17 @@
                     <p class="proj-desc" data-i18n="proj.clinic.desc">Servidor MCP que conecta um agente de IA ao sistema de agendamento de uma clínica. O paciente marca a consulta conversando, e o horário já entra na agenda interna.</p>
                     <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.clinic.impact">Agendamento fora do horário comercial, sem depender da recepção.</span></div>
                     <div class="proj-tags">
-                        <span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag">IA</span><span class="proj-tag" data-i18n="proj.clinic.tag">Integração de sistemas</span>
+                        <span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag" data-i18n="tag.ia">IA</span><span class="proj-tag" data-i18n="proj.clinic.tag">Integração de sistemas</span>
                     </div>
+                    <a href="./mcp-clinica.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.mcp.btn">
+                        <i class="fas fa-play-circle"></i> Ver demo interativa
+                    </a>
+                </div>
+                <div class="proj-featured-preview">
+                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
+                        <a href="./mcp-clinica.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.mcp.open"><i class="fas fa-play-circle"></i> Abrir demo completa</a>
+                    </div>
+                    <iframe data-i18n-attr="title:proj.clinic.frame" src="./mcp-clinica.html" title="Demo MCP Agendamento para Clínica" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
