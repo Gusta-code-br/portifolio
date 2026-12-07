@@ -1,7 +1,10 @@
 /* =============================================================
    I18N — Gustavo Cruz
    Idiomas: pt (padrão, é o texto que já está no HTML) e en.
-   Detecção, em ordem de prioridade:
+   Páginas estáticas (en/*.html, geradas por tools/build-en.py) declaram
+   <html data-static-lang="en">: o idioma é fixo, o texto já vem traduzido
+   no HTML e o seletor navega entre as duas versões (data-alt-pt/-en).
+   Detecção nas demais páginas, em ordem de prioridade:
      1. ?lang=pt|en na URL (não persiste)
      2. idioma da página-mãe, quando aberto dentro de um iframe
      3. escolha salva pelo visitante (localStorage)
@@ -49,7 +52,9 @@
         return null;
     };
 
-    const lang = fromUrl() || fromParent() || fromStore() || fromBrowser() || FALLBACK;
+    const root = document.documentElement;
+    const staticLang = norm(root.getAttribute('data-static-lang'));
+    const lang = staticLang || fromUrl() || fromParent() || fromStore() || fromBrowser() || FALLBACK;
 
     const t = (key, vars) => {
         let s = dict[lang][key];
@@ -60,8 +65,8 @@
     };
 
     const apply = () => {
-        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-        if (lang !== 'pt') {
+        root.lang = lang === 'pt' ? 'pt-BR' : 'en';
+        if (lang !== 'pt' && !staticLang) {
             document.querySelectorAll('[data-i18n]').forEach(n => {
                 const v = dict[lang][n.getAttribute('data-i18n')];
                 if (v == null) return;
@@ -92,6 +97,8 @@
         if (!next || next === lang) return;
         try { localStorage.setItem(STORE, next); } catch (e) { /* modo privado */ }
         try { sessionStorage.setItem(SWITCH_FLAG, '1'); } catch (e) { /* idem */ }
+        const alt = root.getAttribute('data-alt-' + next);
+        if (alt) { location.href = new URL(alt, location.href).href; return; }
         const u = new URL(location.href);
         if (u.searchParams.has('lang')) u.searchParams.set('lang', next);
         if (u.href !== location.href) location.href = u.href;
