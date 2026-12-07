@@ -317,7 +317,7 @@
 <nav class="navbar">
     <div class="nav-inner">
         <a href="#" class="logo">Gustavo<span>.</span>Cruz</a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
             <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
             <li><a href="#projetos" data-i18n="ui.projects">Projetos</a></li>
             <li><a href="#processo" data-i18n="nav.proc">Entrega</a></li>
@@ -326,6 +326,7 @@
 
             <li><a href="#contato" class="nav-cta" data-i18n="nav.hire">Contratar</a></li>
         </ul>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu" data-i18n-attr="aria-label:ui.menu"><span></span><span></span><span></span></button>
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
             <button type="button" data-lang="pt" aria-label="Português">PT</button>
             <button type="button" data-lang="en" aria-label="English">EN</button>
@@ -511,11 +512,150 @@
                     </div>
                 </div>
                 <div class="process-stage">
-                    <div class="p-ring r1"><b></b></div>
-                    <div class="p-ring r2"><b></b></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-drafting-compass"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-code"></i></div></div>
-                    <div class="p-visual"><div class="p-orb"><i class="fas fa-rocket"></i></div></div>
+                    <svg class="jr-scene" viewBox="0 0 560 640" role="img" aria-label="Do papel ao código, do código à nuvem: papel, computador, código, git, IA, nuvem, servidor e banco de dados" data-i18n-attr="aria-label:jr.aria">
+                        <defs>
+                            <pattern id="jrDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(110,168,255,.13)"/></pattern>
+                            <linearGradient id="jrPipe" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="640"><stop offset="0" stop-color="#2f6fed"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+                            <radialGradient id="jrGlow"><stop offset="0" stop-color="rgba(47,111,237,.35)"/><stop offset="1" stop-color="rgba(47,111,237,0)"/></radialGradient>
+                        </defs>
+                        <rect class="jr-grid" x="0" y="0" width="560" height="640" fill="url(#jrDots)"/>
+
+                        <!-- tubulação que liga as etapas -->
+                        <g class="jr-pipes">
+                            <path data-draw=".11 .16" d="M192 150 C222 150 236 126 262 126"/>
+                            <path data-draw=".40 .46" d="M424 286 C424 330 340 334 340 380"/>
+                            <path data-draw=".55 .59" d="M330 390 C292 390 262 385 226 385"/>
+                            <path data-draw=".66 .70" d="M140 444 C140 470 150 478 156 492"/>
+                            <path data-draw=".76 .79" d="M238 560 H300"/>
+                            <path data-draw=".85 .88" d="M384 548 H428"/>
+                        </g>
+
+                        <!-- 1. papel: escopo desenhado à mão -->
+                        <g class="jr-paper" transform="rotate(-4 110 145)">
+                            <rect class="jr-fill" data-show=".02 .07" x="30" y="45" width="160" height="200" rx="4"/>
+                            <rect class="jr-ln" data-draw=".00 .05" x="30" y="45" width="160" height="200" rx="4"/>
+                            <g class="jr-sketch">
+                                <rect data-draw=".03 .06" x="46" y="62" width="128" height="16" rx="2"/>
+                                <rect data-draw=".05 .08" x="46" y="86" width="34" height="100" rx="2"/>
+                                <rect data-draw=".06 .09" x="88" y="86" width="86" height="40" rx="2"/>
+                                <path data-draw=".08 .10" d="M88 138 H174 M88 150 H160 M88 162 H168"/>
+                                <path class="jr-ac" data-draw=".09 .12" d="M88 228 L106 206 L124 214 L142 190 L172 198"/>
+                                <path data-draw=".10 .12" d="M46 196 L80 232 M80 196 L46 232"/>
+                            </g>
+                            <g class="jr-pencil" data-show=".01 .04 .11 .14">
+                                <path d="M150 262 L196 216 L206 226 L160 272 Z"/>
+                                <path class="jr-tip" d="M150 262 L160 272 L144 278 Z"/>
+                            </g>
+                        </g>
+                        <text class="jr-tag" data-show=".04 .08" x="30" y="278" data-i18n="jr.paper">papel · escopo</text>
+
+                        <!-- 2. computador sendo montado -->
+                        <g class="jr-pc">
+                            <rect class="jr-fill" data-show=".17 .22" x="262" y="40" width="268" height="172" rx="10"/>
+                            <rect class="jr-ln" data-draw=".14 .21" x="262" y="40" width="268" height="172" rx="10"/>
+                            <rect class="jr-screen" data-show=".19 .23" data-fx="scale" x="274" y="52" width="244" height="136" rx="4"/>
+                            <path class="jr-ln" data-draw=".20 .24" d="M380 212 L372 244 H420 L412 212"/>
+                            <path class="jr-ln jr-base" data-draw=".22 .25" d="M350 248 H442"/>
+                            <g data-show=".23 .28">
+                                <rect class="jr-fill jr-ln" x="300" y="258" width="192" height="24" rx="4"/>
+                                <path class="jr-keys" d="M312 266 H480 M312 274 H480"/>
+                            </g>
+                            <g data-show=".24 .27">
+                                <circle class="jr-dot r" cx="285" cy="63" r="3"/><circle class="jr-dot y" cx="295" cy="63" r="3"/><circle class="jr-dot g" cx="305" cy="63" r="3"/>
+                                <text class="jr-file" x="318" y="66">app.ts</text>
+                            </g>
+                            <!-- código sendo digitado -->
+                            <g class="jr-code">
+                                <path class="c-ac" data-draw=".30 .31" d="M286 82 H322"/><path data-draw=".31 .32" d="M328 82 H384"/>
+                                <path class="c-gr" data-draw=".32 .33" d="M298 96 H340"/><path data-draw=".33 .345" d="M346 96 H426"/>
+                                <path data-draw=".345 .355" d="M298 110 H362"/>
+                                <path class="c-ac2" data-draw=".355 .365" d="M310 124 H350"/><path data-draw=".365 .38" d="M356 124 H456"/>
+                                <path data-draw=".38 .39" d="M310 138 H402"/>
+                                <path class="c-gr" data-draw=".39 .40" d="M298 152 H334"/>
+                                <path data-draw=".40 .41" d="M286 166 H312"/>
+                            </g>
+                            <rect class="jr-caret" data-show=".30 .31" x="318" y="160" width="6" height="12"/>
+                            <text class="jr-claude" data-show=".35 .40" x="506" y="180" text-anchor="end">✻ claude code</text>
+                            <text class="jr-live" data-show=".93 .97" x="508" y="66" text-anchor="end" data-i18n="jr.live">● em produção</text>
+                        </g>
+                        <text class="jr-tag" data-show=".26 .30" x="262" y="304" data-i18n="jr.code">código · claude code</text>
+
+                        <!-- 3. git: branch e merge -->
+                        <g class="jr-git">
+                            <path class="jr-ln" data-draw=".44 .50" d="M330 390 H530"/>
+                            <path class="jr-branch" data-draw=".49 .56" d="M370 390 C390 390 390 350 410 350 H470 C490 350 490 390 510 390"/>
+                            <circle class="jr-commit" data-show=".46 .48" data-fx="scale" cx="340" cy="390" r="6"/>
+                            <circle class="jr-commit" data-show=".47 .49" data-fx="scale" cx="370" cy="390" r="6"/>
+                            <circle class="jr-commit g" data-show=".51 .53" data-fx="scale" cx="424" cy="350" r="6"/>
+                            <circle class="jr-commit g" data-show=".53 .55" data-fx="scale" cx="456" cy="350" r="6"/>
+                            <circle class="jr-commit" data-show=".52 .54" data-fx="scale" cx="440" cy="390" r="6"/>
+                            <circle class="jr-commit m" data-show=".56 .58" data-fx="scale" cx="510" cy="390" r="8"/>
+                            <text class="jr-ref" data-show=".46 .50" x="330" y="414">main</text>
+                            <text class="jr-ref g" data-show=".51 .55" x="408" y="336">feat/nfe</text>
+                        </g>
+                        <text class="jr-tag" data-show=".50 .55" x="330" y="444" data-i18n="jr.git">git · versionamento</text>
+
+                        <!-- 4. IA: rede neural / MCP -->
+                        <g class="jr-ai">
+                            <circle class="jr-halo" data-show=".60 .66" cx="140" cy="385" r="92" fill="url(#jrGlow)"/>
+                            <g class="jr-syn">
+                                <path data-draw=".59 .61" d="M70 345 L140 330 M70 345 L140 365 M70 345 L140 400 M70 345 L140 435"/>
+                                <path data-draw=".60 .62" d="M70 385 L140 330 M70 385 L140 365 M70 385 L140 400 M70 385 L140 435"/>
+                                <path data-draw=".61 .63" d="M70 425 L140 330 M70 425 L140 365 M70 425 L140 400 M70 425 L140 435"/>
+                                <path data-draw=".62 .65" d="M140 330 L210 360 M140 365 L210 360 M140 400 L210 360 M140 435 L210 360 M140 330 L210 410 M140 365 L210 410 M140 400 L210 410 M140 435 L210 410"/>
+                            </g>
+                            <g class="jr-nodes">
+                                <circle data-show=".57 .59" data-fx="scale" cx="70" cy="345" r="7"/>
+                                <circle data-show=".575 .595" data-fx="scale" cx="70" cy="385" r="7"/>
+                                <circle data-show=".58 .60" data-fx="scale" cx="70" cy="425" r="7"/>
+                                <circle data-show=".59 .61" data-fx="scale" cx="140" cy="330" r="7"/>
+                                <circle data-show=".595 .615" data-fx="scale" cx="140" cy="365" r="7"/>
+                                <circle data-show=".60 .62" data-fx="scale" cx="140" cy="400" r="7"/>
+                                <circle data-show=".605 .625" data-fx="scale" cx="140" cy="435" r="7"/>
+                                <circle class="out" data-show=".63 .65" data-fx="scale" cx="210" cy="360" r="8"/>
+                                <circle class="out" data-show=".635 .655" data-fx="scale" cx="210" cy="410" r="8"/>
+                            </g>
+                        </g>
+                        <text class="jr-tag" data-show=".62 .66" x="40" y="474" data-i18n="jr.ai">IA · MCP</text>
+
+                        <!-- 5. nuvem / deploy -->
+                        <g class="jr-cloud">
+                            <path class="jr-fill" data-show=".72 .77" d="M86 600 a34 34 0 0 1 12 -66 a50 50 0 0 1 94 -14 a40 40 0 0 1 22 80 Z"/>
+                            <path class="jr-ln jr-cl" data-draw=".68 .76" d="M86 600 a34 34 0 0 1 12 -66 a50 50 0 0 1 94 -14 a40 40 0 0 1 22 80 Z"/>
+                            <path class="jr-up" data-draw=".74 .77" d="M152 586 V552 M138 566 L152 552 L166 566"/>
+                        </g>
+                        <text class="jr-tag" data-show=".74 .78" x="70" y="628" data-i18n="jr.cloud">nuvem · deploy</text>
+
+                        <!-- 6. servidor -->
+                        <g class="jr-server">
+                            <rect class="jr-fill" data-show=".79 .83" x="300" y="490" width="84" height="116" rx="6"/>
+                            <rect class="jr-ln" data-draw=".77 .82" x="300" y="490" width="84" height="116" rx="6"/>
+                            <g data-show=".80 .82"><rect class="jr-unit" x="310" y="502" width="64" height="26" rx="3"/><circle class="jr-led" cx="321" cy="515" r="3"/><path class="jr-vent" d="M340 511 H364 M340 519 H364"/></g>
+                            <g data-show=".815 .835"><rect class="jr-unit" x="310" y="536" width="64" height="26" rx="3"/><circle class="jr-led d2" cx="321" cy="549" r="3"/><path class="jr-vent" d="M340 545 H364 M340 553 H364"/></g>
+                            <g data-show=".83 .85"><rect class="jr-unit" x="310" y="570" width="64" height="26" rx="3"/><circle class="jr-led d3" cx="321" cy="583" r="3"/><path class="jr-vent" d="M340 579 H364 M340 587 H364"/></g>
+                        </g>
+                        <text class="jr-tag" data-show=".82 .86" x="300" y="628" data-i18n="jr.server">servidor</text>
+
+                        <!-- 7. banco de dados -->
+                        <g class="jr-db">
+                            <path class="jr-fill" data-show=".89 .93" d="M430 510 V586 A45 12 0 0 0 520 586 V510 Z"/>
+                            <ellipse class="jr-ln jr-dbtop" data-draw=".86 .89" cx="475" cy="510" rx="45" ry="12"/>
+                            <path class="jr-ln" data-draw=".87 .92" d="M430 510 V586 A45 12 0 0 0 520 586 V510"/>
+                            <path class="jr-ln jr-ring" data-draw=".89 .93" d="M430 548 A45 12 0 0 0 520 548"/>
+                        </g>
+                        <text class="jr-tag" data-show=".90 .94" x="430" y="628" data-i18n="jr.db">banco de dados</text>
+
+                        <!-- pacotes de dados correndo quando o sistema está no ar -->
+                        <g class="jr-packets">
+                            <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M192 150 C222 150 236 126 262 126"/></circle>
+                            <circle r="3.5"><animateMotion dur="2.8s" begin=".6s" repeatCount="indefinite" path="M424 286 C424 330 340 334 340 380"/></circle>
+                            <circle r="3.5"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M330 390 C292 390 262 385 226 385"/></circle>
+                            <circle r="3.5"><animateMotion dur="1.8s" begin=".3s" repeatCount="indefinite" path="M140 444 C140 470 150 478 156 492"/></circle>
+                            <circle r="3.5"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite" path="M238 560 H300"/></circle>
+                            <circle r="3.5"><animateMotion dur="1.4s" begin=".2s" repeatCount="indefinite" path="M384 548 H428"/></circle>
+                            <circle r="3.5"><animateMotion dur="1.4s" begin=".9s" repeatCount="indefinite" path="M428 548 H384"/></circle>
+                        </g>
+                    </svg>
                 </div>
             </div>
             <div class="process-bar"><i></i></div>
@@ -665,6 +805,8 @@
         </div>
     </div>
 </section>
+
+<a class="m-cta" href="https://wa.me/+5564993414479" target="_blank" rel="noopener" data-i18n="hero.cta"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
 
 <footer><p data-i18n="footer">© 2026 Gustavo Cruz · Engenheiro de Software · Rio Verde, GO</p></footer>
 

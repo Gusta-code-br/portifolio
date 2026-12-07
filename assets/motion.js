@@ -357,6 +357,9 @@
         const timeline = $('.timeline');
         const sections = $$('section[id]');
         const navLinks = $$('.nav-links a[href^="#"]');
+        const mcta = $('.m-cta');
+        const contact = $('#contato');
+        const WIDE = matchMedia('(min-width: 961px)').matches;
         let lastY = window.scrollY;
 
         top.addEventListener('click', () =>
@@ -370,6 +373,10 @@
             bar.style.transform = `scaleX(${p})`;
             top.style.setProperty('--p', (p * 100).toFixed(1));
             top.classList.toggle('is-on', y > innerHeight * .8);
+            if (mcta) {
+                const inContact = contact && contact.getBoundingClientRect().top < innerHeight * .6;
+                mcta.classList.toggle('is-on', y > innerHeight * .9 && !inContact);
+            }
 
             if (nav) {
                 nav.classList.toggle('is-stuck', y > 40);
@@ -377,7 +384,7 @@
             }
 
             // Parallax do texto do hero
-            if (heroInner && !REDUCED && y < innerHeight * 1.2) {
+            if (heroInner && !REDUCED && WIDE && y < innerHeight * 1.2) {
                 heroInner.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
                 heroInner.style.opacity = String(clamp(1 - y / (innerHeight * .85), 0, 1));
             }
@@ -406,48 +413,115 @@
 
     /* =========================================================
        9. NARRATIVA PINNED (seção Processo)
+       Uma cena SVG única que se desenha conforme o scroll:
+         data-draw="a b"      traço desenhado entre o progresso a e b
+         data-show="a b [c d]" aparece entre a e b (e some entre c e d)
+         data-fx="scale"      aparece crescendo em vez de subindo
+       O progresso é interpolado a cada frame para o movimento
+       ficar contínuo mesmo com scroll de roda "em degraus".
     ========================================================= */
+    function sceneRenderer(scene) {
+        const ease = t => 1 - Math.pow(1 - t, 3);
+        const local = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+        const parts = [];
+
+        $$('[data-draw]', scene).forEach(n => {
+            const [a, b] = n.getAttribute('data-draw').split(/\s+/).map(Number);
+            let len = 0;
+            try { len = Math.ceil(n.getTotalLength()) + 1; } catch (e) { return; }
+            n.style.strokeDasharray = len + ' ' + len;
+            n.style.strokeDashoffset = len;
+            let last = -1;
+            parts.push(p => {
+                const t = ease(local(p, a, b));
+                if (t === last) return;
+                last = t;
+                n.style.strokeDashoffset = (len * (1 - t)).toFixed(1);
+            });
+        });
+
+        $$('[data-show]', scene).forEach(n => {
+            const [a, b, c, d] = n.getAttribute('data-show').split(/\s+/).map(Number);
+            const scale = n.getAttribute('data-fx') === 'scale';
+            let last = -1;
+            parts.push(p => {
+                const tin = ease(local(p, a, b));
+                const t = c != null ? tin * (1 - local(p, c, d)) : tin;
+                if (t === last) return;
+                last = t;
+                n.style.opacity = t.toFixed(3);
+                n.style.transform = scale
+                    ? `scale(${(.3 + .7 * tin).toFixed(3)})`
+                    : `translateY(${((1 - tin) * 12).toFixed(1)}px)`;
+            });
+        });
+
+        return p => {
+            for (let i = 0; i < parts.length; i++) parts[i](p);
+            scene.classList.toggle('is-live', p > .94);
+        };
+    }
+
     function processStory() {
         const track = $('.process-track');
         if (!track) return;
         const steps   = $$('.p-step', track);
-        const visuals = $$('.p-visual', track);
         const barFill = $('.process-bar', track);
+        const scene   = $('.jr-scene', track);
         if (!steps.length) return;
+        const render = scene ? sceneRenderer(scene) : () => {};
+        const STOPS = [.33, .66];   // onde cada etapa do texto termina
+        const MIDS  = [.16, .5, .84];
 
-        const setActive = i => {
-            steps.forEach((s, k)   => s.classList.toggle('is-on', k === i));
-            visuals.forEach((v, k) => v.classList.toggle('is-on', k === i));
-        };
+        const setActive = i => steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+        const stepAt = p => (p < STOPS[0] ? 0 : p < STOPS[1] ? 1 : 2);
         setActive(0);
 
+        const span = () => track.offsetHeight - innerHeight;
         steps.forEach((s, i) => s.addEventListener('click', () => {
-            const r = track.getBoundingClientRect();
-            const startY = window.scrollY + r.top;
-            const span = track.offsetHeight - innerHeight;
-            window.scrollTo({
-                top: startY + span * ((i + .5) / steps.length),
-                behavior: REDUCED ? 'auto' : 'smooth'
-            });
+            if (span() <= 0) return;
+            const startY = window.scrollY + track.getBoundingClientRect().top;
+            window.scrollTo({ top: startY + span() * MIDS[i], behavior: REDUCED ? 'auto' : 'smooth' });
         }));
 
-        if (REDUCED || matchMedia('(max-width: 860px)').matches) {
+        if (REDUCED) {
             steps.forEach(s => s.classList.add('is-on'));
-            visuals.forEach(v => v.classList.add('is-on'));
+            render(1);
             return;
         }
 
-        const update = () => {
-            const r = track.getBoundingClientRect();
-            const span = track.offsetHeight - innerHeight;
-            if (span <= 0) return;
-            const p = clamp(-r.top / span, 0, 1);
-            if (barFill) barFill.style.setProperty('--pp', p.toFixed(3));
-            setActive(clamp(Math.floor(p * steps.length), 0, steps.length - 1));
+        // Celular: sem pin. A cena se desenha conforme ela atravessa a tela,
+        // do momento em que aparece até estar inteira à vista.
+        const mobile = matchMedia('(max-width: 860px)').matches;
+        if (mobile) steps.forEach(s => s.classList.add('is-on'));
+
+        let target = 0, cur = 0;
+        const measure = () => {
+            if (mobile) {
+                if (!scene) return;
+                const r = scene.getBoundingClientRect();
+                target = clamp((innerHeight * .92 - r.top) / (r.height * 1.05), 0, 1);
+                return;
+            }
+            const s = span();
+            target = s > 0 ? clamp(-track.getBoundingClientRect().top / s, 0, 1) : 0;
         };
-        update();
-        addEventListener('scroll', update, { passive: true });
-        addEventListener('resize', update);
+        measure();
+        cur = target;
+        render(cur);
+        if (!mobile) setActive(stepAt(cur));
+        addEventListener('scroll', measure, { passive: true });
+        addEventListener('resize', measure);
+
+        onTick(() => {
+            const d = target - cur;
+            if (Math.abs(d) < .0004) return;
+            cur += d * .12;
+            render(cur);
+            if (mobile) return;
+            if (barFill) barFill.style.setProperty('--pp', cur.toFixed(3));
+            setActive(stepAt(cur));
+        });
     }
 
     /* =========================================================
@@ -583,6 +657,22 @@
     /* =========================================================
        BOOT
     ========================================================= */
+    /* =========================================================
+       MENU MOBILE
+    ========================================================= */
+    function mobileNav() {
+        const nav = $('.navbar'), btn = $('.nav-toggle');
+        if (!nav || !btn) return;
+        const set = open => {
+            nav.classList.toggle('nav-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        btn.addEventListener('click', () => set(!nav.classList.contains('nav-open')));
+        $$('.nav-links a', nav).forEach(a => a.addEventListener('click', () => set(false)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+    }
+
     function boot() {
         const spot = buildAmbience();
         particleNet($('.hero'));
@@ -592,6 +682,7 @@
         tiltCards();
         magnetic();
         scrollSystem();
+        mobileNav();
         processStory();
         terminal();
         smoothAnchors();
