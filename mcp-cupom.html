@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCP · Automação de Pedidos com IA — Demo</title>
+    <title data-i18n="meta.title">MCP · Automação de Pedidos com IA — Demo</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -120,41 +120,41 @@
 
 <header>
     <div class="h-badge">MCP · Demo</div>
-    <div><div class="h-title">Automação de Pedidos com IA</div><div class="h-sub">Integração MCP + Mercado Pago + Cupom Fiscal</div></div>
+    <div><div class="h-title" data-i18n="hdr.title">Automação de Pedidos com IA</div><div class="h-sub" data-i18n="hdr.sub">Integração MCP + Mercado Pago + Cupom Fiscal</div></div>
     <div class="h-dot"></div>
 </header>
 
 <div class="hero">
-    <div class="hero-eyebrow">Demonstração técnica · Portfólio</div>
-    <h1>Do pedido ao cupom fiscal<br><em>sem nenhum operador humano</em></h1>
-    <p class="hero-sub">Um servidor MCP conecta a IA ao Mercado Pago e à impressora fiscal. O cliente faz o pedido pelo chat, paga com checkout transparente e o cupom é impresso automaticamente.</p>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">Demonstração técnica · Portfólio</div>
+    <h1 data-i18n="hero.title">Do pedido ao cupom fiscal<br><em>sem nenhum operador humano</em></h1>
+    <p class="hero-sub" data-i18n="hero.sub">Um servidor MCP conecta a IA ao Mercado Pago e à impressora fiscal. O cliente faz o pedido pelo chat, paga com checkout transparente e o cupom é impresso automaticamente.</p>
 </div>
 
 <!-- FLOW -->
 <div class="flow" id="flowSteps">
     <div class="flow-step" id="fs0">
         <div class="flow-icon teal"><i class="fas fa-comment-dots"></i></div>
-        <div class="flow-label">Cliente<br>faz pedido</div>
+        <div class="flow-label" data-i18n="flow.0">Cliente<br>faz pedido</div>
     </div>
     <div class="flow-arrow"><i class="fas fa-chevron-right"></i></div>
     <div class="flow-step" id="fs1">
         <div class="flow-icon teal"><i class="fas fa-robot"></i></div>
-        <div class="flow-label">IA processa<br>via MCP</div>
+        <div class="flow-label" data-i18n="flow.1">IA processa<br>via MCP</div>
     </div>
     <div class="flow-arrow"><i class="fas fa-chevron-right"></i></div>
     <div class="flow-step" id="fs2">
         <div class="flow-icon blue"><i class="fas fa-credit-card"></i></div>
-        <div class="flow-label">Mercado Pago<br>checkout</div>
+        <div class="flow-label" data-i18n="flow.2">Mercado Pago<br>checkout</div>
     </div>
     <div class="flow-arrow"><i class="fas fa-chevron-right"></i></div>
     <div class="flow-step" id="fs3">
         <div class="flow-icon teal"><i class="fas fa-check-double"></i></div>
-        <div class="flow-label">Pagamento<br>confirmado</div>
+        <div class="flow-label" data-i18n="flow.3">Pagamento<br>confirmado</div>
     </div>
     <div class="flow-arrow"><i class="fas fa-chevron-right"></i></div>
     <div class="flow-step" id="fs4">
         <div class="flow-icon green"><i class="fas fa-print"></i></div>
-        <div class="flow-label">Cupom fiscal<br>impresso</div>
+        <div class="flow-label" data-i18n="flow.4">Cupom fiscal<br>impresso</div>
     </div>
 </div>
 
@@ -163,15 +163,15 @@
     <div class="panel">
         <div class="panel-header">
             <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--accent)"><i class="fas fa-robot"></i></div>
-            <div><div class="panel-title">Agente IA · Delivery</div><div class="panel-sub">Pedido + Pagamento + Fiscal</div></div>
+            <div><div class="panel-title" data-i18n="chat.title">Agente IA · Delivery</div><div class="panel-sub" data-i18n="chat.sub">Pedido + Pagamento + Fiscal</div></div>
             <div class="panel-dot"></div>
         </div>
         <div class="chat-body" id="chatBody">
-            <div class="msg bot">👋 Olá! Bem-vindo ao nosso delivery. O que vai querer hoje?</div>
+            <div class="msg bot" data-i18n="chat.hello">👋 Olá! Bem-vindo ao nosso delivery. O que vai querer hoje?</div>
         </div>
         <div class="chat-input-area">
-            <div class="chat-input-fake" id="chatInput">Digite seu pedido...</div>
-            <button class="chat-send" id="startBtn" title="Iniciar simulação"><i class="fas fa-play"></i></button>
+            <div class="chat-input-fake" id="chatInput" data-i18n="chat.placeholder">Digite seu pedido...</div>
+            <button data-i18n-attr="title:chat.start" class="chat-send" id="startBtn" title="Iniciar simulação"><i class="fas fa-play"></i></button>
         </div>
     </div>
 
@@ -179,32 +179,35 @@
     <div class="panel">
         <div class="panel-header">
             <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--muted)"><i class="fas fa-terminal"></i></div>
-            <div><div class="panel-title">MCP Server Log</div><div class="panel-sub">Chamadas de ferramentas em tempo real</div></div>
+            <div><div class="panel-title">MCP Server Log</div><div class="panel-sub" data-i18n="log.sub">Chamadas de ferramentas em tempo real</div></div>
         </div>
         <div class="log-body" id="logBody">
-            <div class="log-line info"><span class="log-ts">--:--:--</span>Aguardando interação...</div>
+            <div class="log-line info" data-i18n="log.wait"><span class="log-ts">--:--:--</span>Aguardando interação...</div>
         </div>
     </div>
 </div>
 
 <div style="text-align:center;padding-bottom:2rem">
-    <button class="reset-btn" id="resetBtn"><i class="fas fa-redo"></i> Reiniciar simulação</button>
+    <button class="reset-btn" id="resetBtn" data-i18n="reset"><i class="fas fa-redo"></i> Reiniciar simulação</button>
 </div>
 
 <div class="stack-section">
-    <div class="stack-title">Tecnologias utilizadas nessa integração</div>
+    <div class="stack-title" data-i18n="stack.title">Tecnologias utilizadas nessa integração</div>
     <div class="stack-pills">
         <span class="stack-pill"><i class="fas fa-robot"></i> Model Context Protocol (MCP)</span>
         <span class="stack-pill"><i class="fab fa-python"></i> Python</span>
         <span class="stack-pill"><i class="fab fa-node-js"></i> Node.js</span>
         <span class="stack-pill"><i class="fas fa-credit-card"></i> Mercado Pago API</span>
-        <span class="stack-pill"><i class="fas fa-print"></i> Impressora Fiscal SAT/NF-CE</span>
+        <span class="stack-pill" data-i18n="stack.printer"><i class="fas fa-print"></i> Impressora Fiscal SAT/NF-CE</span>
         <span class="stack-pill"><i class="fas fa-database"></i> PostgreSQL</span>
         <span class="stack-pill"><i class="fab fa-whatsapp"></i> WhatsApp Business API</span>
     </div>
 </div>
 
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n/mcp-cupom.js"></script>
 <script>
+const T = I18N.t;
 const chat = document.getElementById('chatBody');
 const log  = document.getElementById('logBody');
 const inp  = document.getElementById('chatInput');
@@ -256,15 +259,15 @@ function mpCard(){
     d.innerHTML=`
     <div class="mp-card-inner">
         <div class="mp-logo"><i class="fas fa-shield-alt"></i> Mercado Pago · Checkout</div>
-        <div class="mp-amount">R$ 52,80</div>
-        <div class="mp-desc">X-Burguer duplo + Batata G + Refri 600ml · Entrega inclusa</div>
+        <div class="mp-amount">${T('mpAmount')}</div>
+        <div class="mp-desc">${T('mpDesc')}</div>
         <div class="mp-form">
             <input class="mp-input" value="5256 •••• •••• 1234" readonly>
             <div class="mp-row">
                 <input class="mp-input" value="12/27" readonly>
                 <input class="mp-input" value="•••" readonly>
             </div>
-            <button class="mp-btn" id="payBtn"><i class="fas fa-lock"></i> Pagar R$ 52,80</button>
+            <button class="mp-btn" id="payBtn"><i class="fas fa-lock"></i> ${T('mpPay')}</button>
         </div>
     </div>`;
     chat.appendChild(d);
@@ -280,12 +283,12 @@ async function runSim(){
 
     // Step 0 — cliente faz pedido
     activateFlow(0);
-    inp.textContent='1 X-Burguer duplo + batata G + Refri 600ml, endereço Rua das Flores 42';
+    inp.textContent=T('typed');
     inp.classList.add('active');
     await delay(1000);
-    addMsg('user','1 X-Burguer duplo + batata G + Refri 600ml 🍔\nEndereço: Rua das Flores, 42');
+    addMsg('user',T('userOrder'));
     inp.textContent=''; inp.classList.remove('active');
-    addLog('info','Mensagem recebida do cliente');
+    addLog('info',T('logRecv'));
 
     await delay(700);
 
@@ -295,10 +298,10 @@ async function runSim(){
     addLog('mcp','→ mcp.tool: calcular_pedido(itens=[...])');
     await delay(1400);
     t1.remove();
-    addMsg('bot','Perfeito! Seu pedido:\n• X-Burguer Duplo ————— R$ 32,90\n• Batata G ——————————— R$ 12,90\n• Refri 600ml ——————— R$ 7,00\n• Entrega ————————————— <strong style="color:#34d399">Grátis</strong>\n\n<strong>Total: R$ 52,80</strong> 🛵');
+    addMsg('bot',T('botOrder'));
     addLog('ok','← mcp.tool: calcular_pedido → total=52.80');
     await delay(600);
-    addMsg('bot','Gerando o checkout seguro via Mercado Pago...');
+    addMsg('bot',T('botCheckout'));
     addLog('mcp','→ mcp.tool: criar_preferencia_mp(valor=52.80, descricao="Pedido delivery")');
     await delay(1200);
     addLog('mp','← MP API: preference_id=MP-2847361 · status=created');
@@ -306,7 +309,7 @@ async function runSim(){
     // Step 2 — MP checkout
     activateFlow(2);
     mpCard();
-    addLog('mp','Checkout transparente renderizado no chat');
+    addLog('mp',T('logCheckout'));
     await delay(500);
 
     // aguarda clique no pagar
@@ -314,7 +317,7 @@ async function runSim(){
         const payBtn=document.getElementById('payBtn');
         if(!payBtn){resolve();return;}
         payBtn.addEventListener('click',async()=>{
-            payBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Processando...';
+            payBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+T('processing');
             payBtn.disabled=true;
             addLog('mp','→ MP API: processar_pagamento(cartao=5256**1234, valor=52.80)');
             await delay(1800);
@@ -329,8 +332,8 @@ async function runSim(){
     const t2=addMsg('bot','<span class="typing-dots"><span></span><span></span><span></span></span>');
     await delay(800);
     t2.remove();
-    addMsg('bot','✅ Pagamento aprovado pelo Mercado Pago!\n\nAgora emitindo o cupom fiscal...');
-    addLog('ok','Pagamento aprovado · Iniciando emissão fiscal');
+    addMsg('bot',T('botPaid'));
+    addLog('ok',T('logPaid'));
 
     await delay(800);
 
@@ -344,15 +347,15 @@ async function runSim(){
     addLog('ok','← Impressora: status=printed · linhas=28');
 
     await delay(400);
-    addMsg('success','🖨️ Cupom fiscal impresso com sucesso!\nNF-CE Nº 0042817 · Autorizada pela SEFAZ');
-    addMsg('bot','Tudo certo! 🎉 Seu pedido foi confirmado, pago e o cupom fiscal emitido.\n\nPrevisão de entrega: <strong>35–45 min</strong>\nAcompanhe pelo link enviado no WhatsApp.');
+    addMsg('success',T('success'));
+    addMsg('bot',T('botDone'));
 
-    inp.textContent='Obrigado! 😄';
+    inp.textContent=T('thanks');
     inp.classList.add('active');
     await delay(1000);
     inp.textContent='';inp.classList.remove('active');
-    addMsg('user','Obrigado! 😄');
-    addLog('info','Fluxo concluído · pedido_id=PED-20847');
+    addMsg('user',T('thanks'));
+    addLog('info',T('logDone'));
 
     btn.innerHTML='<i class="fas fa-check"></i>';
     running=false;
@@ -360,9 +363,9 @@ async function runSim(){
 
 function reset(){
     if(running) return;
-    chat.innerHTML='<div class="msg bot">👋 Olá! Bem-vindo ao nosso delivery. O que vai querer hoje?</div>';
-    log.innerHTML='<div class="log-line info"><span class="log-ts">--:--:--</span>Aguardando interação...</div>';
-    inp.textContent='Digite seu pedido...';
+    chat.innerHTML='<div class="msg bot">'+T('chat.hello')+'</div>';
+    log.innerHTML='<div class="log-line info">'+T('log.wait')+'</div>';
+    inp.textContent=T('chat.placeholder');
     inp.classList.remove('active');
     flow.forEach(f=>f.classList.remove('active','mp-active'));
     btn.innerHTML='<i class="fas fa-play"></i>';

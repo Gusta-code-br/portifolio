@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)</title>
-    <meta name="description" content="Desenvolvedor full-stack pleno. Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e projetos freelance.">
+    <title data-i18n="meta.title">Gustavo Cruz | Desenvolvedor Full-stack (PHP, React, Node.js)</title>
+    <meta data-i18n-attr="content:meta.desc" name="description" content="Desenvolvedor full-stack pleno. Sistemas de gestão, SaaS e integrações com PHP, React, Node.js e PostgreSQL. Disponível para vagas remotas e projetos freelance.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -23,7 +23,11 @@
         .nav-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
         .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
         .logo span { color: var(--accent); }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; margin-left: auto; margin-right: 1.5rem; }
+        .lang-switch { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+        .lang-switch button { font: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); background: transparent; border: 0; border-radius: 6px; padding: 0.3rem 0.55rem; cursor: pointer; transition: color 0.2s, background 0.2s; }
+        .lang-switch button:hover { color: var(--text); }
+        .lang-switch button.is-active { background: var(--accent); color: #fff; }
         .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
         .nav-links a:hover { color: var(--text); }
         .nav-cta { background: var(--accent); color: white !important; padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600 !important; }
@@ -46,9 +50,9 @@
         .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
         .hero-card-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 1.2rem; }
         .stat-row { display: flex; flex-direction: column; gap: 1rem; }
-        .stat-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border); }
+        .stat-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border); }
         .stat-label { font-size: 0.85rem; color: var(--muted); }
-        .stat-value { font-weight: 700; font-size: 1rem; }
+        .stat-value { font-weight: 700; font-size: 1rem; text-align: right; }
         .stat-value.green { color: var(--green); }
         .stat-value.accent { color: var(--accent2); }
         .stack-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
@@ -195,6 +199,7 @@
             .proj-mock-screen { border-left: none; border-top: 1px solid var(--border); }
             .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
             .nav-links { display: none; }
+            .lang-switch { margin-left: auto; }
             .hero h1 { font-size: 2.4rem; }
         }
         @media (max-width: 600px) {
@@ -210,33 +215,37 @@
     <div class="nav-inner">
         <a href="#" class="logo">Gustavo<span>.</span>Cruz</a>
         <ul class="nav-links">
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+            <li><a href="#projetos" data-i18n="ui.projects">Projetos</a></li>
+            <li><a href="#experiencia" data-i18n="ui.experience">Experiência</a></li>
 
-            <li><a href="#contato" class="nav-cta">Contratar</a></li>
+            <li><a href="#contato" class="nav-cta" data-i18n="nav.hire">Contratar</a></li>
         </ul>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="pt" aria-label="Português">PT</button>
+            <button type="button" data-lang="en" aria-label="English">EN</button>
+        </div>
     </div>
 </nav>
 
 <section class="hero">
     <div class="hero-inner">
         <div>
-            <div class="hero-badge"><span class="dot"></span>Disponível para vagas remotas e freelas</div>
-            <h1>Desenvolvedor full-stack.<br>Sistemas de gestão,<br><em>integrações e automação</em></h1>
-            <p class="hero-sub">Há 5 anos construo sistemas web com PHP, React e Node.js. Hoje sou dev pleno na GDC Tecnologia e mantenho o Automind, um sistema usado por garagens para controlar a preparação de veículos. Moro em Rio Verde (GO) e trabalho remoto.</p>
+            <div class="hero-badge" data-i18n="hero.badge"><span class="dot"></span>Disponível para vagas remotas e freelas</div>
+            <h1 data-i18n="hero.title">Desenvolvedor full-stack.<br>Sistemas de gestão,<br><em>integrações e automação</em></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Há 5 anos construo sistemas web com PHP, React e Node.js. Hoje sou dev pleno na GDC Tecnologia e mantenho o Automind, um sistema usado por garagens para controlar a preparação de veículos. Moro em Rio Verde (GO) e trabalho remoto.</p>
             <div class="hero-actions">
-                <a href="https://wa.me/+5564993414479" target="_blank" class="btn-main"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
-                <a href="#projetos" class="btn-ghost">Ver projetos <i class="fas fa-arrow-right"></i></a>
+                <a href="https://wa.me/+5564993414479" target="_blank" class="btn-main" data-i18n="hero.cta"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
+                <a href="#projetos" class="btn-ghost" data-i18n="hero.cta2">Ver projetos <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
         <div class="hero-card">
-            <div class="hero-card-title">Resumo</div>
+            <div class="hero-card-title" data-i18n="hero.card">Resumo</div>
             <div class="stat-row">
-                <div class="stat-item"><span class="stat-label">Experiência</span><span class="stat-value accent">5+ anos</span></div>
-                <div class="stat-item"><span class="stat-label">Hoje</span><span class="stat-value green">Full-stack pleno · GDC Tecnologia</span></div>
-                <div class="stat-item"><span class="stat-label">Foco</span><span class="stat-value">Web, integrações e automação</span></div>
-                <div class="stat-item"><span class="stat-label">Formato</span><span class="stat-value">Remoto · vaga ou freela</span></div>
+                <div class="stat-item"><span class="stat-label" data-i18n="ui.experience">Experiência</span><span class="stat-value accent" data-i18n="hero.statExp">5+ anos</span></div>
+                <div class="stat-item"><span class="stat-label" data-i18n="hero.today">Hoje</span><span class="stat-value green" data-i18n="hero.todayVal">Full-stack pleno · GDC Tecnologia</span></div>
+                <div class="stat-item"><span class="stat-label" data-i18n="hero.focus">Foco</span><span class="stat-value" data-i18n="hero.focusVal">Web, integrações e automação</span></div>
+                <div class="stat-item"><span class="stat-label" data-i18n="hero.format">Formato</span><span class="stat-value" data-i18n="hero.formatVal">Remoto · vaga ou freela</span></div>
             </div>
             <div class="stack-pills">
                 <span class="stack-pill">PHP</span><span class="stack-pill">CodeIgniter</span><span class="stack-pill">React</span>
@@ -248,20 +257,20 @@
     <div class="scroll-hint">scroll<i></i></div>
 </section>
 
-<div class="marquee" id="stack-marquee" data-items="PHP · CodeIgniter|React|Inertia.js|TypeScript|Node.js|Prisma|PostgreSQL|MySQL|Tailwind|Git · GitHub|Python|Flutter|WhatsApp Cloud API|MCP · IA|NF-e · SEFAZ|Google Maps API"></div>
+<div data-i18n-attr="data-items:marquee.items" class="marquee" id="stack-marquee" data-items="PHP · CodeIgniter|React|Inertia.js|TypeScript|Node.js|Prisma|PostgreSQL|MySQL|Tailwind|Git · GitHub|Python|Flutter|WhatsApp Cloud API|MCP · IA|NF-e · SEFAZ|Google Maps API"></div>
 
 <section id="sobre" class="about-bg">
     <div class="inner">
         <div class="about-grid">
             <div>
-                <div class="sec-label">Sobre mim</div>
-                <h2 class="sec-title">Do suporte ao<br>sistema inteiro</h2>
-                <p class="about-text">Comecei dando aula de desenvolvimento web, passei pelo suporte técnico e fui pegando cada vez mais código até virar desenvolvedor full-stack. Hoje sou <strong>pleno na GDC Tecnologia</strong>, onde trabalho com PHP (CodeIgniter), React e Inertia.js, do banco de dados à tela.</p>
-                <p class="about-text">Fora do expediente, desenvolvo o <strong>Automind</strong>, sistema que algumas garagens já usam para controlar a preparação dos seminovos, e participo da <strong>VendeUnomas</strong>, plataforma de atendimento e vendas pelo WhatsApp com IA. Os dois estão em produção.</p>
-                <p class="about-text">Gosto de trabalhar perto de quem usa o sistema. Os anos dando aula me ensinaram a explicar decisão técnica sem jargão, o que ajuda tanto dentro de um time quanto com cliente de freela.</p>
+                <div class="sec-label" data-i18n="about.label">Sobre mim</div>
+                <h2 class="sec-title" data-i18n="about.title">Do suporte ao<br>sistema inteiro</h2>
+                <p class="about-text" data-i18n="about.p1">Comecei dando aula de desenvolvimento web, passei pelo suporte técnico e fui pegando cada vez mais código até virar desenvolvedor full-stack. Hoje sou <strong>pleno na GDC Tecnologia</strong>, onde trabalho com PHP (CodeIgniter), React e Inertia.js, do banco de dados à tela.</p>
+                <p class="about-text" data-i18n="about.p2">Fora do expediente, desenvolvo o <strong>Automind</strong>, sistema que algumas garagens já usam para controlar a preparação dos seminovos, e participo da <strong>VendeUnomas</strong>, plataforma de atendimento e vendas pelo WhatsApp com IA. Os dois estão em produção.</p>
+                <p class="about-text" data-i18n="about.p3">Gosto de trabalhar perto de quem usa o sistema. Os anos dando aula me ensinaram a explicar decisão técnica sem jargão, o que ajuda tanto dentro de um time quanto com cliente de freela.</p>
             </div>
             <div>
-                <div class="sec-label" style="margin-top:0.5rem;">Uso no dia a dia</div>
+                <div class="sec-label" style="margin-top:0.5rem;" data-i18n="about.daily">Uso no dia a dia</div>
                 <div class="skills-wrap">
                     <span class="skill-chip"><i class="fab fa-php"></i> PHP / CodeIgniter</span>
                     <span class="skill-chip"><i class="fab fa-react"></i> React</span>
@@ -275,7 +284,7 @@
                     <span class="skill-chip"><i class="fas fa-layer-group"></i> Prisma</span>
                     <span class="skill-chip"><i class="fab fa-git-alt"></i> Git / GitHub</span>
                 </div>
-                <div class="sec-label" style="margin-top:2rem;">Já trabalhei com</div>
+                <div class="sec-label" style="margin-top:2rem;" data-i18n="about.also">Já trabalhei com</div>
                 <div class="skills-wrap">
                     <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
                     <span class="skill-chip"><i class="fas fa-mobile-alt"></i> Flutter</span>
@@ -293,9 +302,9 @@
 
 <section id="projetos">
     <div class="inner">
-        <div class="sec-label">Projetos</div>
-        <h2 class="sec-title">O que eu construí</h2>
-        <p class="sec-desc">Sistemas em produção e algumas demos que dá para abrir e testar.</p>
+        <div class="sec-label" data-i18n="ui.projects">Projetos</div>
+        <h2 class="sec-title" data-i18n="proj.title">O que eu construí</h2>
+        <p class="sec-desc" data-i18n="proj.desc">Sistemas em produção e algumas demos que dá para abrir e testar.</p>
 
         <div class="proj-featured">
             <div class="proj-featured-top">
@@ -304,30 +313,30 @@
                         <div class="proj-icon"><i class="fas fa-car"></i></div>
                         <div>
                             <span class="proj-title">Automind</span>
-                            <span class="proj-badge active">Em produção</span>
+                            <span class="proj-badge active" data-i18n="proj.badge">Em produção</span>
                         </div>
                     </div>
-                    <p class="proj-desc">Sistema para garagens e revendas controlarem os seminovos que vão para preparação (funilaria, higienização e outros serviços). Cada veículo tem status, prazo e prestador responsável. O prestador atualiza o andamento por um portal próprio, sem precisar de login, e a loja recebe os avisos pelo WhatsApp.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span>Usado por algumas garagens. A loja importa a planilha que já usava e passa a acompanhar tudo em um lugar só.</span></div>
+                    <p class="proj-desc" data-i18n="proj.automind.desc">Sistema para garagens e revendas controlarem os seminovos que vão para preparação (funilaria, higienização e outros serviços). Cada veículo tem status, prazo e prestador responsável. O prestador atualiza o andamento por um portal próprio, sem precisar de login, e a loja recebe os avisos pelo WhatsApp.</p>
+                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.automind.impact">Usado por algumas garagens. A loja importa a planilha que já usava e passa a acompanhar tudo em um lugar só.</span></div>
                     <ul class="proj-list">
-                        <li>Multi-empresa e multi-loja, com perfis e permissões por módulo</li>
-                        <li>Importação de .xlsx com mapeamento de colunas</li>
-                        <li>Notas fiscais com cálculo de margem e consulta na SEFAZ com certificado A1</li>
-                        <li>Vitrine pública de veículos, relatórios e log de auditoria</li>
-                        <li>PWA com notificações push</li>
+                        <li data-i18n="proj.automind.l1">Multi-empresa e multi-loja, com perfis e permissões por módulo</li>
+                        <li data-i18n="proj.automind.l2">Importação de .xlsx com mapeamento de colunas</li>
+                        <li data-i18n="proj.automind.l3">Notas fiscais com cálculo de margem e consulta na SEFAZ com certificado A1</li>
+                        <li data-i18n="proj.automind.l4">Vitrine pública de veículos, relatórios e log de auditoria</li>
+                        <li data-i18n="proj.automind.l5">PWA com notificações push</li>
                     </ul>
                     <div class="proj-tags">
                         <span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Tailwind</span>
                         <span class="proj-tag">Node.js</span><span class="proj-tag">Prisma</span><span class="proj-tag">PostgreSQL</span>
                         <span class="proj-tag">WhatsApp Cloud API</span><span class="proj-tag">Vercel</span>
                     </div>
-                    <a href="https://automindcar.com.br" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;">
+                    <a href="https://automindcar.com.br" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.automind.btn">
                         <i class="fas fa-external-link-alt"></i> Conhecer o Automind
                     </a>
                 </div>
                 <div class="proj-featured-preview">
-                    <div class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="https://automindcar.com.br" target="_blank" class="iframe-overlay-btn"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
+                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
+                        <a href="https://automindcar.com.br" target="_blank" class="iframe-overlay-btn" data-i18n="proj.openSite"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
                     </div>
                     <iframe src="https://automindcar.com.br" title="Automind" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
                 </div>
@@ -342,22 +351,22 @@
                         <div>
                             <span class="proj-title">VendeUnomas</span>
                             
-                            <span class="proj-badge active">Em produção</span>
+                            <span class="proj-badge active" data-i18n="proj.badge">Em produção</span>
                         </div>
                     </div>
-                    <p class="proj-desc">Plataforma de atendimento e vendas pelo WhatsApp Business (API oficial da Meta). Um agente de IA conversa com o cliente, marca horário no Google Calendar e registra tudo num CRM. Também gera landing pages, faz campanhas de recuperação de clientes e recebe pagamentos pela dLocal.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span>Em produção. Trabalho na arquitetura e no desenvolvimento, do backend em Node.js ao painel em React.</span></div>
+                    <p class="proj-desc" data-i18n="proj.vende.desc">Plataforma de atendimento e vendas pelo WhatsApp Business (API oficial da Meta). Um agente de IA conversa com o cliente, marca horário no Google Calendar e registra tudo num CRM. Também gera landing pages, faz campanhas de recuperação de clientes e recebe pagamentos pela dLocal.</p>
+                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.vende.impact">Em produção. Trabalho na arquitetura e no desenvolvimento, do backend em Node.js ao painel em React.</span></div>
                     <div class="proj-tags">
                         <span class="proj-tag">Node.js</span><span class="proj-tag">WhatsApp API Meta</span><span class="proj-tag">GPT-4o</span>
                         <span class="proj-tag">CRM</span><span class="proj-tag">React</span><span class="proj-tag">dLocal</span><span class="proj-tag">Google Calendar API</span>
                     </div>
-                    <a href="https://vendeunomas.com" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;">
+                    <a href="https://vendeunomas.com" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.vende.btn">
                         <i class="fas fa-external-link-alt"></i> Visitar site
                     </a>
                 </div>
                 <div class="proj-featured-preview">
-                    <div class="iframe-overlay" id="iframeOverlay" data-cur="view" data-cur-label="abrir">
-                        <a href="https://vendeunomas.com" target="_blank" class="iframe-overlay-btn"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
+                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" id="iframeOverlay" data-cur="view" data-cur-label="abrir">
+                        <a href="https://vendeunomas.com" target="_blank" class="iframe-overlay-btn" data-i18n="proj.openSite"><i class="fas fa-external-link-alt"></i> Abrir site completo</a>
                     </div>
                     <iframe src="https://vendeunomas.com" title="VendeUnomas" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
                 </div>
@@ -370,23 +379,23 @@
                 <div class="proj-featured-info">
                     <div style="display:flex;align-items:center;gap:0.7rem;">
                         <div class="proj-icon"><i class="fas fa-ticket"></i></div>
-                        <span class="proj-title">MCP · Cupom Fiscal + Mercado Pago</span>
+                        <span class="proj-title" data-i18n="proj.mcp.title">MCP · Cupom Fiscal + Mercado Pago</span>
                     </div>
-                    <p class="proj-desc">Servidor MCP que liga um agente de IA ao Mercado Pago e a uma impressora fiscal. O cliente faz o pedido pelo chat, paga no checkout transparente e o cupom sai impresso sozinho.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span>Pedido, pagamento e cupom fiscal no mesmo fluxo, sem precisar de alguém no caixa.</span></div>
+                    <p class="proj-desc" data-i18n="proj.mcp.desc">Servidor MCP que liga um agente de IA ao Mercado Pago e a uma impressora fiscal. O cliente faz o pedido pelo chat, paga no checkout transparente e o cupom sai impresso sozinho.</p>
+                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.mcp.impact">Pedido, pagamento e cupom fiscal no mesmo fluxo, sem precisar de alguém no caixa.</span></div>
                     <div class="proj-tags">
                         <span class="proj-tag">MCP</span><span class="proj-tag">Python</span><span class="proj-tag">IA</span>
-                        <span class="proj-tag">Mercado Pago API</span><span class="proj-tag">Impressora Fiscal</span><span class="proj-tag">WhatsApp API</span>
+                        <span class="proj-tag">Mercado Pago API</span><span class="proj-tag" data-i18n="proj.mcp.tag">Impressora Fiscal</span><span class="proj-tag">WhatsApp API</span>
                     </div>
-                    <a href="./mcp-cupom.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;">
+                    <a href="./mcp-cupom.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.mcp.btn">
                         <i class="fas fa-play-circle"></i> Ver demo interativa
                     </a>
                 </div>
                 <div class="proj-featured-preview">
-                    <div class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="./mcp-cupom.html" target="_blank" class="iframe-overlay-btn"><i class="fas fa-play-circle"></i> Abrir demo completa</a>
+                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
+                        <a href="./mcp-cupom.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.mcp.open"><i class="fas fa-play-circle"></i> Abrir demo completa</a>
                     </div>
-                    <iframe src="./mcp-cupom.html" title="MCP Cupom Fiscal Demo" loading="lazy"></iframe>
+                    <iframe data-i18n-attr="title:proj.mcp.frame" src="./mcp-cupom.html" title="MCP Cupom Fiscal Demo" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
@@ -397,12 +406,12 @@
                 <div class="proj-featured-info">
                     <div style="display:flex;align-items:center;gap:0.7rem;">
                         <div class="proj-icon"><i class="fas fa-calendar-check"></i></div>
-                        <span class="proj-title">MCP · Agendamento para Clínica</span>
+                        <span class="proj-title" data-i18n="proj.clinic.title">MCP · Agendamento para Clínica</span>
                     </div>
-                    <p class="proj-desc">Servidor MCP que conecta um agente de IA ao sistema de agendamento de uma clínica. O paciente marca a consulta conversando, e o horário já entra na agenda interna.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span>Agendamento fora do horário comercial, sem depender da recepção.</span></div>
+                    <p class="proj-desc" data-i18n="proj.clinic.desc">Servidor MCP que conecta um agente de IA ao sistema de agendamento de uma clínica. O paciente marca a consulta conversando, e o horário já entra na agenda interna.</p>
+                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.clinic.impact">Agendamento fora do horário comercial, sem depender da recepção.</span></div>
                     <div class="proj-tags">
-                        <span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag">IA</span><span class="proj-tag">Integração de sistemas</span>
+                        <span class="proj-tag">MCP</span><span class="proj-tag">Node.js</span><span class="proj-tag">IA</span><span class="proj-tag" data-i18n="proj.clinic.tag">Integração de sistemas</span>
                     </div>
                 </div>
             </div>
@@ -414,27 +423,27 @@
                 <div class="proj-featured-info">
                     <div style="display:flex;align-items:center;gap:0.7rem;">
                         <div class="proj-icon"><i class="fas fa-store"></i></div>
-                        <div><span class="proj-title">FIS Mobile · ERP para Comércio</span><span class="proj-badge active">Em produção</span></div>
+                        <div><span class="proj-title" data-i18n="proj.fis.title">FIS Mobile · ERP para Comércio</span><span class="proj-badge active" data-i18n="proj.badge">Em produção</span></div>
                     </div>
-                    <p class="proj-desc">App Android e iOS para pequenos comércios tocarem a gestão pelo celular. A entrada de mercadoria é feita importando o XML da NF-e de compra, e a venda sai com leitor de código de barras, do orçamento ao pedido faturado.</p>
-                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span>Estoque, vendas e financeiro no celular, sem precisar de computador no balcão.</span></div>
+                    <p class="proj-desc" data-i18n="proj.fis.desc">App Android e iOS para pequenos comércios tocarem a gestão pelo celular. A entrada de mercadoria é feita importando o XML da NF-e de compra, e a venda sai com leitor de código de barras, do orçamento ao pedido faturado.</p>
+                    <div class="proj-impact"><i class="fas fa-chart-line"></i><span data-i18n="proj.fis.impact">Estoque, vendas e financeiro no celular, sem precisar de computador no balcão.</span></div>
                     <ul class="proj-list">
-                        <li>Formação de preço de venda, inclusive em lote</li>
-                        <li>Estoque com kardex, contagem física e alerta de estoque mínimo</li>
-                        <li>Contas a pagar e receber, com conciliação bancária por extrato OFX/CSV</li>
-                        <li>Tributações, formas de pagamento e certificado A1 configuráveis</li>
+                        <li data-i18n="proj.fis.l1">Formação de preço de venda, inclusive em lote</li>
+                        <li data-i18n="proj.fis.l2">Estoque com kardex, contagem física e alerta de estoque mínimo</li>
+                        <li data-i18n="proj.fis.l3">Contas a pagar e receber, com conciliação bancária por extrato OFX/CSV</li>
+                        <li data-i18n="proj.fis.l4">Tributações, formas de pagamento e certificado A1 configuráveis</li>
                     </ul>
                     <div class="proj-tags">
                         <span class="proj-tag">Flutter</span><span class="proj-tag">Riverpod</span><span class="proj-tag">go_router</span>
-                        <span class="proj-tag">NF-e 4.00 (XML)</span><span class="proj-tag">Código de barras</span><span class="proj-tag">Persistência local</span>
+                        <span class="proj-tag">NF-e 4.00 (XML)</span><span class="proj-tag" data-i18n="proj.fis.tag1">Código de barras</span><span class="proj-tag" data-i18n="proj.fis.tag2">Persistência local</span>
                     </div>
-                    <a href="./erp-demo.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;">
+                    <a href="./erp-demo.html" target="_blank" class="btn-main" style="align-self:flex-start;margin-top:0.5rem;font-size:0.9rem;padding:0.7rem 1.4rem;" data-i18n="proj.fis.btn">
                         <i class="fas fa-mobile-alt"></i> Ver demo interativa
                     </a>
                 </div>
                 <div class="proj-featured-preview">
-                    <div class="iframe-overlay" data-cur="view" data-cur-label="abrir">
-                        <a href="./erp-demo.html" target="_blank" class="iframe-overlay-btn"><i class="fas fa-mobile-alt"></i> Abrir demo completa</a>
+                    <div data-i18n-attr="data-cur-label:ui.open" class="iframe-overlay" data-cur="view" data-cur-label="abrir">
+                        <a href="./erp-demo.html" target="_blank" class="iframe-overlay-btn" data-i18n="proj.fis.open"><i class="fas fa-mobile-alt"></i> Abrir demo completa</a>
                     </div>
                     <iframe src="./erp-demo.html" title="FIS Mobile Demo" loading="lazy"></iframe>
                 </div>
@@ -450,33 +459,33 @@
         <div class="process-sticky">
             <div class="process-inner">
                 <div>
-                    <div class="sec-label">Como eu trabalho</div>
-                    <h2 class="sec-title" style="margin-bottom:2rem;">Do problema<br>ao sistema rodando</h2>
+                    <div class="sec-label" data-i18n="proc.label">Como eu trabalho</div>
+                    <h2 class="sec-title" style="margin-bottom:2rem;" data-i18n="proc.title">Do problema<br>ao sistema rodando</h2>
                     <div class="process-rail">
                         <div class="p-step">
                             <span class="p-num">01</span>
-                            <h4>Entender o negócio</h4>
-                            <p>Antes de escrever código, entendo como o processo funciona hoje: onde trava, quanto tempo toma e o que vale a pena automatizar.</p>
+                            <h4 data-i18n="proc.1h">Entender o negócio</h4>
+                            <p data-i18n="proc.1p">Antes de escrever código, entendo como o processo funciona hoje: onde trava, quanto tempo toma e o que vale a pena automatizar.</p>
                         </div>
                         <div class="p-step">
                             <span class="p-num">02</span>
-                            <h4>Desenhar a solução</h4>
-                            <p>Escopo, integrações e prazo combinados antes de começar. Você sabe o que vai receber e quando.</p>
+                            <h4 data-i18n="proc.2h">Desenhar a solução</h4>
+                            <p data-i18n="proc.2p">Escopo, integrações e prazo combinados antes de começar. Você sabe o que vai receber e quando.</p>
                         </div>
                         <div class="p-step">
                             <span class="p-num">03</span>
-                            <h4>Construir com entregas</h4>
-                            <p>Desenvolvimento em ciclos curtos, com versões navegáveis desde o início. Nada de sumir por três meses.</p>
+                            <h4 data-i18n="proc.3h">Construir com entregas</h4>
+                            <p data-i18n="proc.3p">Desenvolvimento em ciclos curtos, com versões navegáveis desde o início. Nada de sumir por três meses.</p>
                         </div>
                         <div class="p-step">
                             <span class="p-num">04</span>
-                            <h4>Integrar e validar</h4>
-                            <p>WhatsApp, SEFAZ, pagamentos, IA e outras APIs conectados e testados antes de ir para produção.</p>
+                            <h4 data-i18n="proc.4h">Integrar e validar</h4>
+                            <p data-i18n="proc.4p">WhatsApp, SEFAZ, pagamentos, IA e outras APIs conectados e testados antes de ir para produção.</p>
                         </div>
                         <div class="p-step">
                             <span class="p-num">05</span>
-                            <h4>Colocar no ar e evoluir</h4>
-                            <p>Deploy, acompanhamento e suporte. Depois que o sistema está rodando, os ajustes vêm do uso real.</p>
+                            <h4 data-i18n="proc.5h">Colocar no ar e evoluir</h4>
+                            <p data-i18n="proc.5p">Deploy, acompanhamento e suporte. Depois que o sistema está rodando, os ajustes vêm do uso real.</p>
                         </div>
                     </div>
                 </div>
@@ -497,42 +506,42 @@
 
 <section id="experiencia">
     <div class="inner">
-        <div class="sec-label">Experiência</div>
-        <h2 class="sec-title">Trajetória profissional</h2>
+        <div class="sec-label" data-i18n="ui.experience">Experiência</div>
+        <h2 class="sec-title" data-i18n="exp.title">Trajetória profissional</h2>
         <div class="timeline">
             <div class="tl-item">
-                <div class="tl-date">2025 – Atual</div>
+                <div class="tl-date" data-i18n="exp.1.date">2025 – Atual</div>
                 <div>
-                    <div class="tl-role">Desenvolvedor Full-stack Pleno</div>
+                    <div class="tl-role" data-i18n="exp.1.role">Desenvolvedor Full-stack Pleno</div>
                     <div class="tl-company">GDC Tecnologia</div>
-                    <p class="tl-desc">Desenvolvo e mantenho sistemas web em PHP com CodeIgniter, com telas em React via Inertia.js, JavaScript, Tailwind e Bootstrap. Trabalho do banco (PostgreSQL e MySQL) até a interface.</p>
+                    <p class="tl-desc" data-i18n="exp.1.desc">Desenvolvo e mantenho sistemas web em PHP com CodeIgniter, com telas em React via Inertia.js, JavaScript, Tailwind e Bootstrap. Trabalho do banco (PostgreSQL e MySQL) até a interface.</p>
                     <div class="tl-tags"><span class="tl-tag">PHP</span><span class="tl-tag">CodeIgniter</span><span class="tl-tag">Inertia.js</span><span class="tl-tag">React</span><span class="tl-tag">JavaScript</span><span class="tl-tag">Tailwind</span><span class="tl-tag">Bootstrap</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">MySQL</span><span class="tl-tag">Git</span></div>
                 </div>
             </div>
             <div class="tl-item">
-                <div class="tl-date">2024 – Atual</div>
+                <div class="tl-date" data-i18n="exp.2.date">2024 – Atual</div>
                 <div>
-                    <div class="tl-role">Desenvolvedor Full-stack</div>
-                    <div class="tl-company">VendeUnomas · Automação de vendas</div>
-                    <p class="tl-desc">Arquitetura e desenvolvimento da plataforma: atendimento com IA pelo WhatsApp Business (API oficial da Meta), CRM, recuperação de clientes e gerador de landing pages. Em paralelo, faço projetos próprios e freelas, como o Automind e integrações MCP com IA.</p>
+                    <div class="tl-role" data-i18n="exp.2.role">Desenvolvedor Full-stack</div>
+                    <div class="tl-company" data-i18n="exp.2.company">VendeUnomas · Automação de vendas</div>
+                    <p class="tl-desc" data-i18n="exp.2.desc">Arquitetura e desenvolvimento da plataforma: atendimento com IA pelo WhatsApp Business (API oficial da Meta), CRM, recuperação de clientes e gerador de landing pages. Em paralelo, faço projetos próprios e freelas, como o Automind e integrações MCP com IA.</p>
                     <div class="tl-tags"><span class="tl-tag">Node.js</span><span class="tl-tag">Flutter</span><span class="tl-tag">React</span><span class="tl-tag">Python</span><span class="tl-tag">WhatsApp API</span><span class="tl-tag">MCP</span><span class="tl-tag">NF-e</span><span class="tl-tag">PostgreSQL</span></div>
                 </div>
             </div>
             <div class="tl-item">
                 <div class="tl-date">2022 – 2024</div>
                 <div>
-                    <div class="tl-role">Desenvolvedor & Analista de Suporte</div>
-                    <div class="tl-company">Empresa de Software · Setor Público, Goiás</div>
-                    <p class="tl-desc">Desenvolvi sistemas para órgãos públicos, entre eles um controle de processos e um sistema de ordens de serviço com rastreamento em tempo real pelo Google Maps. Também fazia suporte, manutenção de banco de dados e treinamento de usuários.</p>
+                    <div class="tl-role" data-i18n="exp.3.role">Desenvolvedor & Analista de Suporte</div>
+                    <div class="tl-company" data-i18n="exp.3.company">Empresa de Software · Setor Público, Goiás</div>
+                    <p class="tl-desc" data-i18n="exp.3.desc">Desenvolvi sistemas para órgãos públicos, entre eles um controle de processos e um sistema de ordens de serviço com rastreamento em tempo real pelo Google Maps. Também fazia suporte, manutenção de banco de dados e treinamento de usuários.</p>
                     <div class="tl-tags"><span class="tl-tag">CodeIgniter</span><span class="tl-tag">JavaScript</span><span class="tl-tag">Flutter</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">MySQL</span><span class="tl-tag">Google Maps API</span><span class="tl-tag">Firebird</span></div>
                 </div>
             </div>
             <div class="tl-item">
                 <div class="tl-date">2020 – 2022</div>
                 <div>
-                    <div class="tl-role">Professor de Desenvolvimento Web</div>
-                    <div class="tl-company">Enjoy – Inglês Profissionalizante</div>
-                    <p class="tl-desc">Dei aulas de desenvolvimento web para turmas iniciantes e intermediárias, com material didático próprio e projetos práticos acompanhados de perto.</p>
+                    <div class="tl-role" data-i18n="exp.4.role">Professor de Desenvolvimento Web</div>
+                    <div class="tl-company" data-i18n="exp.4.company">Enjoy – Inglês Profissionalizante</div>
+                    <p class="tl-desc" data-i18n="exp.4.desc">Dei aulas de desenvolvimento web para turmas iniciantes e intermediárias, com material didático próprio e projetos práticos acompanhados de perto.</p>
                     <div class="tl-tags"><span class="tl-tag">HTML/CSS</span><span class="tl-tag">JavaScript</span><span class="tl-tag">PHP</span><span class="tl-tag">MySQL</span></div>
                 </div>
             </div>
@@ -544,38 +553,38 @@
 
 <section id="contato">
     <div class="inner">
-        <div class="sec-label">Contato</div>
-        <h2 class="sec-title">Vamos conversar</h2>
+        <div class="sec-label" data-i18n="contact.label">Contato</div>
+        <h2 class="sec-title" data-i18n="contact.title">Vamos conversar</h2>
         <div class="contact-paths">
             <a href="https://wa.me/+5564993414479" target="_blank" class="path-card">
-                <div class="path-title"><i class="fas fa-briefcase"></i> Tem um projeto?</div>
-                <p>Sistema sob medida, integração com WhatsApp, automação com IA ou aquele processo que ainda roda em planilha. Me chama no WhatsApp e a gente conversa sem compromisso.</p>
-                <span class="path-link">Chamar no WhatsApp <i class="fas fa-arrow-right"></i></span>
+                <div class="path-title" data-i18n="contact.path1"><i class="fas fa-briefcase"></i> Tem um projeto?</div>
+                <p data-i18n="contact.path1p">Sistema sob medida, integração com WhatsApp, automação com IA ou aquele processo que ainda roda em planilha. Me chama no WhatsApp e a gente conversa sem compromisso.</p>
+                <span class="path-link" data-i18n="contact.path1link">Chamar no WhatsApp <i class="fas fa-arrow-right"></i></span>
             </a>
             <a href="https://www.linkedin.com/in/gustavo-henrique-rodrigues-da-cruz-093aaa21a/" target="_blank" class="path-card">
-                <div class="path-title"><i class="fas fa-user-tie"></i> Tem uma vaga?</div>
-                <p>Estou aberto a vagas remotas de desenvolvedor full-stack, com PHP, React ou Node.js. O LinkedIn tem o histórico completo, ou manda um e-mail.</p>
-                <span class="path-link">Ver LinkedIn <i class="fas fa-arrow-right"></i></span>
+                <div class="path-title" data-i18n="contact.path2"><i class="fas fa-user-tie"></i> Tem uma vaga?</div>
+                <p data-i18n="contact.path2p">Estou aberto a vagas remotas de desenvolvedor full-stack, com PHP, React ou Node.js. O LinkedIn tem o histórico completo, ou manda um e-mail.</p>
+                <span class="path-link" data-i18n="contact.path2link">Ver LinkedIn <i class="fas fa-arrow-right"></i></span>
             </a>
         </div>
         <div class="contact-grid">
             <div class="contact-form-wrap">
                 <form id="contactForm">
-                    <div class="form-group"><label>Nome</label><input type="text" name="name" placeholder="Seu nome" required></div>
-                    <div class="form-group"><label>E-mail</label><input type="email" name="email" placeholder="seu@email.com" required></div>
-                    <div class="form-group"><label>Assunto</label><input type="text" name="subject" placeholder="Projeto, vaga, parceria..." required></div>
-                    <div class="form-group"><label>Mensagem</label><textarea name="message" placeholder="Conta um pouco do que você precisa" required></textarea></div>
-                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                    <div class="form-group"><label data-i18n="form.name">Nome</label><input data-i18n-attr="placeholder:form.phName" type="text" name="name" placeholder="Seu nome" required></div>
+                    <div class="form-group"><label data-i18n="form.email">E-mail</label><input data-i18n-attr="placeholder:form.phEmail" type="email" name="email" placeholder="seu@email.com" required></div>
+                    <div class="form-group"><label data-i18n="form.subject">Assunto</label><input data-i18n-attr="placeholder:form.phSubject" type="text" name="subject" placeholder="Projeto, vaga, parceria..." required></div>
+                    <div class="form-group"><label data-i18n="form.message">Mensagem</label><textarea data-i18n-attr="placeholder:form.phMessage" name="message" placeholder="Conta um pouco do que você precisa" required></textarea></div>
+                    <button type="submit" class="btn-submit" data-i18n="form.send"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
                 </form>
             </div>
             <div class="contact-channels">
                 <a href="https://wa.me/+5564993414479" target="_blank" class="channel-item">
                     <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
-                    <div><div class="channel-label">WhatsApp (resposta mais rápida)</div><div class="channel-value">+55 (64) 99341-4479</div></div>
+                    <div><div class="channel-label" data-i18n="contact.wa">WhatsApp (resposta mais rápida)</div><div class="channel-value">+55 (64) 99341-4479</div></div>
                 </a>
                 <a href="mailto:gustavo.cruz2109@gmail.com" class="channel-item">
                     <div class="channel-icon"><i class="fas fa-envelope"></i></div>
-                    <div><div class="channel-label">E-mail</div><div class="channel-value">gustavo.cruz2109@gmail.com</div></div>
+                    <div><div class="channel-label" data-i18n="form.email">E-mail</div><div class="channel-value">gustavo.cruz2109@gmail.com</div></div>
                 </a>
                 <a href="https://www.linkedin.com/in/gustavo-henrique-rodrigues-da-cruz-093aaa21a/" target="_blank" class="channel-item">
                     <div class="channel-icon"><i class="fab fa-linkedin-in"></i></div>
@@ -587,27 +596,29 @@
                 </a>
                 <div class="channel-item" style="pointer-events:none;">
                     <div class="channel-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div><div class="channel-label">Localização</div><div class="channel-value">Rio Verde, GO · Trabalho remoto</div></div>
+                    <div><div class="channel-label" data-i18n="contact.loc">Localização</div><div class="channel-value" data-i18n="contact.locVal">Rio Verde, GO · Trabalho remoto</div></div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<footer><p>© 2026 Gustavo Cruz · Desenvolvedor Full-stack · Rio Verde, GO</p></footer>
+<footer><p data-i18n="footer">© 2026 Gustavo Cruz · Desenvolvedor Full-stack · Rio Verde, GO</p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n/index.js"></script>
 <script>
 emailjs.init("j4Vnwwru7hg42PWiL");
 document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const btn = this.querySelector('.btn-submit');
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + I18N.t('form.sending');
     btn.disabled = true;
     const fd = new FormData(this);
     emailjs.send('service_csecg0c','template_f9y69lw',{from_name:fd.get('name'),from_email:fd.get('email'),subject:fd.get('subject'),message:fd.get('message')})
-    .then(()=>{btn.innerHTML='<i class="fas fa-check"></i> Enviada!';btn.style.background='#34d399';this.reset();setTimeout(()=>{btn.innerHTML='<i class="fas fa-paper-plane"></i> Enviar mensagem';btn.style.background='';btn.disabled=false;},3000);})
-    .catch(()=>{btn.innerHTML='<i class="fas fa-times"></i> Erro, tente de novo';btn.style.background='#f87171';btn.disabled=false;setTimeout(()=>{btn.innerHTML='<i class="fas fa-paper-plane"></i> Enviar mensagem';btn.style.background='';},3000);});
+    .then(()=>{btn.innerHTML='<i class="fas fa-check"></i> '+I18N.t('form.sent');btn.style.background='#34d399';this.reset();setTimeout(()=>{btn.innerHTML=I18N.t('form.send');btn.style.background='';btn.disabled=false;},3000);})
+    .catch(()=>{btn.innerHTML='<i class="fas fa-times"></i> '+I18N.t('form.error');btn.style.background='#f87171';btn.disabled=false;setTimeout(()=>{btn.innerHTML=I18N.t('form.send');btn.style.background='';},3000);});
 });
 
 // Navbar scroll effect

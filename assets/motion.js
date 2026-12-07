@@ -11,6 +11,7 @@
     const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const $  = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+    const tr = (key, fallback) => (window.I18N ? I18N.t(key) : fallback);
     const lerp = (a, b, n) => a + (b - a) * n;
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const el = (tag, cls, html) => {
@@ -139,7 +140,7 @@
         if (!FINE_POINTER || REDUCED) return;
         document.body.classList.add('has-pointer');
         const dot  = el('div', 'cur-dot');
-        const ring = el('div', 'cur-ring', '<span class="cur-label">ver</span>');
+        const ring = el('div', 'cur-ring', `<span class="cur-label">${tr('ui.view', 'ver')}</span>`);
         document.body.append(dot, ring);
 
         let mx = innerWidth / 2, my = innerHeight / 2;
@@ -345,7 +346,7 @@
     function scrollSystem() {
         const bar  = el('div', 'fx-progress');
         const top  = el('button', 'to-top', '<i class="fas fa-arrow-up"></i>');
-        top.setAttribute('aria-label', 'Voltar ao topo');
+        top.setAttribute('aria-label', tr('ui.top', 'Voltar ao topo'));
         document.body.append(bar, top);
 
         const nav = $('.navbar');
@@ -481,7 +482,9 @@
        12. PRELOADER
     ========================================================= */
     function preloader(done) {
-        if (REDUCED) { done(); return; }
+        // Troca de idioma recarrega a página: nesse caso não repete a cortina.
+        const switching = window.I18N && I18N.consumeSwitchFlag();
+        if (REDUCED || switching) { done(); return; }
         const pre = el('div', 'preloader');
         const mark = 'GUSTAVO'.split('').map((c, i) =>
             `<span style="animation-delay:${i * .05}s">${c}</span>`).join('') +
@@ -490,7 +493,7 @@
             `<div class="pre-inner">
                 <div class="pre-mark">${mark}</div>
                 <div class="pre-bar"><i></i></div>
-                <div class="pre-count">CARREGANDO <b>0</b>%</div>
+                <div class="pre-count">${tr('ui.loading', 'CARREGANDO')} <b>0</b>%</div>
              </div>
              <div class="pre-curtain"><i></i><i></i><i></i><i></i><i></i></div>`;
         document.body.appendChild(pre);

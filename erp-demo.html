@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ERP Mobile · Demo — Gestão Fiscal para Comércio</title>
+    <title data-i18n="meta.title">ERP Mobile · Demo — Gestão Fiscal para Comércio</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -109,14 +109,14 @@
 
 <header>
     <div class="h-badge">ERP Mobile · Demo</div>
-    <div><div class="h-title">ERP para Comércio com Emissão de NF-e</div><div class="h-sub">Gestão fiscal completa pelo celular</div></div>
+    <div><div class="h-title" data-i18n="hdr.title">ERP para Comércio com Emissão de NF-e</div><div class="h-sub" data-i18n="hdr.sub">Gestão fiscal completa pelo celular</div></div>
     <div class="h-dot"></div>
 </header>
 
 <div class="hero">
-    <div class="hero-eyebrow">Demonstração técnica · Portfólio</div>
-    <h1>Gestão fiscal de comércio<br><em>direto do celular</em></h1>
-    <p class="hero-sub">ERP mobile desenvolvido em Flutter com emissão de NF-e via SEFAZ, controle de estoque, fluxo de caixa e relatórios fiscais. Tudo offline-first com sincronização automática.</p>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">Demonstração técnica · Portfólio</div>
+    <h1 data-i18n="hero.title">Gestão fiscal de comércio<br><em>direto do celular</em></h1>
+    <p class="hero-sub" data-i18n="hero.sub">ERP mobile desenvolvido em Flutter com emissão de NF-e via SEFAZ, controle de estoque, fluxo de caixa e relatórios fiscais. Tudo offline-first com sincronização automática.</p>
 </div>
 
 <div class="demo-wrap">
@@ -131,32 +131,32 @@
                 </div>
                 <div class="phone-topbar">
                     <div style="width:22px;height:22px;border-radius:6px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;"><i class="fas fa-file-invoice-dollar" style="color:var(--accent2);font-size:0.65rem"></i></div>
-                    <div class="phone-topbar-title">Emitir NF-e</div>
+                    <div class="phone-topbar-title" data-i18n="phone.title">Emitir NF-e</div>
                     <span style="font-size:0.62rem;background:var(--green-glow);color:var(--green);padding:0.15rem 0.4rem;border-radius:4px;font-weight:700">SEFAZ</span>
                 </div>
                 <div class="phone-content">
-                    <div class="nfe-row"><span class="nfe-label">Cliente</span><span class="nfe-val blue">João Silva · CPF</span></div>
-                    <div class="nfe-row"><span class="nfe-label">Item 1</span><span class="nfe-val">Camiseta P · R$ 59,90</span></div>
-                    <div class="nfe-row"><span class="nfe-label">Item 2</span><span class="nfe-val">Calça M · R$ 99,90</span></div>
+                    <div class="nfe-row"><span class="nfe-label" data-i18n="nfe.client">Cliente</span><span class="nfe-val blue">João Silva · CPF</span></div>
+                    <div class="nfe-row"><span class="nfe-label">Item 1</span><span class="nfe-val" data-i18n="nfe.item1">Camiseta P · R$ 59,90</span></div>
+                    <div class="nfe-row"><span class="nfe-label">Item 2</span><span class="nfe-val" data-i18n="nfe.item2">Calça M · R$ 99,90</span></div>
                     <div class="nfe-divider"></div>
-                    <div class="nfe-row"><span class="nfe-label">ICMS (12%)</span><span class="nfe-val">R$ 19,18</span></div>
-                    <div class="nfe-row"><span class="nfe-label">PIS · COFINS</span><span class="nfe-val">R$ 7,42</span></div>
+                    <div class="nfe-row"><span class="nfe-label">ICMS (12%)</span><span class="nfe-val" data-i18n="nfe.icms">R$ 19,18</span></div>
+                    <div class="nfe-row"><span class="nfe-label">PIS · COFINS</span><span class="nfe-val" data-i18n="nfe.pis">R$ 7,42</span></div>
                     <div class="nfe-total">
                         <span class="nfe-total-label">Total</span>
-                        <span class="nfe-total-val">R$ 159,80</span>
+                        <span class="nfe-total-val" data-i18n="nfe.totalVal">R$ 159,80</span>
                     </div>
-                    <button class="nfe-btn" id="nfeBtn"><i class="fas fa-paper-plane"></i> Emitir NF-e</button>
-                    <div class="nfe-status" id="nfeStatus"><i class="fas fa-check-circle"></i> NF-e autorizada · Chave: 3525...4291</div>
+                    <button class="nfe-btn" id="nfeBtn" data-i18n="nfe.btn"><i class="fas fa-paper-plane"></i> Emitir NF-e</button>
+                    <div class="nfe-status" id="nfeStatus" data-i18n="nfe.status"><i class="fas fa-check-circle"></i> NF-e autorizada · Chave: 3525...4291</div>
                 </div>
                 <div class="phone-tab-bar">
                     <div class="tab-item"><i class="fas fa-chart-line"></i><span>Dashboard</span></div>
-                    <div class="tab-item"><i class="fas fa-boxes"></i><span>Estoque</span></div>
+                    <div class="tab-item"><i class="fas fa-boxes"></i><span data-i18n="tab.stock">Estoque</span></div>
                     <div class="tab-item active"><i class="fas fa-file-invoice"></i><span>NF-e</span></div>
-                    <div class="tab-item"><i class="fas fa-cog"></i><span>Config</span></div>
+                    <div class="tab-item"><i class="fas fa-cog"></i><span data-i18n="tab.settings">Config</span></div>
                 </div>
             </div>
         </div>
-        <p style="font-size:0.72rem;color:var(--muted);text-align:center;">← Clique em "Emitir NF-e"<br>para ver a integração SEFAZ</p>
+        <p style="font-size:0.72rem;color:var(--muted);text-align:center;" data-i18n="phone.hint">← Clique em "Emitir NF-e"<br>para ver a integração SEFAZ</p>
     </div>
 
     <!-- DIREITA -->
@@ -165,11 +165,11 @@
         <div class="feature-card">
             <div class="feature-card-header">
                 <div class="feature-icon"><i class="fas fa-paper-plane"></i></div>
-                <div><div class="feature-title">Emissão de NF-e via SEFAZ</div></div>
+                <div><div class="feature-title" data-i18n="f1.title">Emissão de NF-e via SEFAZ</div></div>
             </div>
-            <p class="feature-desc">Emissão de Nota Fiscal Eletrônica direto do app. Integração com a SEFAZ estadual via webservice, geração do XML, assinatura digital com certificado A1, transmissão e armazenamento da chave de acesso.</p>
+            <p class="feature-desc" data-i18n="f1.desc">Emissão de Nota Fiscal Eletrônica direto do app. Integração com a SEFAZ estadual via webservice, geração do XML, assinatura digital com certificado A1, transmissão e armazenamento da chave de acesso.</p>
             <div class="sefaz-log" id="sefazLog">
-                <div class="slog info"><span class="log-ts">--:--:--</span>Aguardando emissão...</div>
+                <div class="slog info" data-i18n="f1.wait"><span class="log-ts">--:--:--</span>Aguardando emissão...</div>
             </div>
             <div class="feature-tags" style="margin-top:0.8rem">
                 <span class="ftag">NF-e 4.0</span><span class="ftag">SEFAZ Webservice</span><span class="ftag">Certificado A1</span><span class="ftag">XML + DANFE</span>
@@ -179,25 +179,25 @@
         <div class="feature-card">
             <div class="feature-card-header">
                 <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
-                <div><div class="feature-title">Dashboard Financeiro em Tempo Real</div></div>
+                <div><div class="feature-title" data-i18n="f2.title">Dashboard Financeiro em Tempo Real</div></div>
             </div>
-            <p class="feature-desc">Visão consolidada do negócio: faturamento do dia, semana e mês, produtos mais vendidos, alertas de estoque baixo e margem de lucro por categoria.</p>
+            <p class="feature-desc" data-i18n="f2.desc">Visão consolidada do negócio: faturamento do dia, semana e mês, produtos mais vendidos, alertas de estoque baixo e margem de lucro por categoria.</p>
             <div class="dash-grid">
-                <div class="dash-item"><div class="dash-label">Faturamento hoje</div><div class="dash-val green">R$ 3.847</div><div class="dash-sub">↑ 12% vs ontem</div></div>
-                <div class="dash-item"><div class="dash-label">NF-e emitidas</div><div class="dash-val blue">47</div><div class="dash-sub">Hoje · todas autorizadas</div></div>
-                <div class="dash-item"><div class="dash-label">Itens em estoque</div><div class="dash-val warn">3 abaixo do mínimo</div><div class="dash-sub">Alerta ativo</div></div>
-                <div class="dash-item"><div class="dash-label">Ticket médio</div><div class="dash-val">R$ 81,85</div><div class="dash-sub">↑ 5% vs semana</div></div>
+                <div class="dash-item"><div class="dash-label" data-i18n="d1.l">Faturamento hoje</div><div class="dash-val green" data-i18n="d1.v">R$ 3.847</div><div class="dash-sub" data-i18n="d1.s">↑ 12% vs ontem</div></div>
+                <div class="dash-item"><div class="dash-label" data-i18n="d2.l">NF-e emitidas</div><div class="dash-val blue">47</div><div class="dash-sub" data-i18n="d2.s">Hoje · todas autorizadas</div></div>
+                <div class="dash-item"><div class="dash-label" data-i18n="d3.l">Itens em estoque</div><div class="dash-val warn" data-i18n="d3.v">3 abaixo do mínimo</div><div class="dash-sub" data-i18n="d3.s">Alerta ativo</div></div>
+                <div class="dash-item"><div class="dash-label" data-i18n="d4.l">Ticket médio</div><div class="dash-val" data-i18n="d4.v">R$ 81,85</div><div class="dash-sub" data-i18n="d4.s">↑ 5% vs semana</div></div>
             </div>
         </div>
 
         <div class="feature-card">
             <div class="feature-card-header">
                 <div class="feature-icon"><i class="fas fa-wifi"></i></div>
-                <div><div class="feature-title">Offline-first com Sync automático</div></div>
+                <div><div class="feature-title" data-i18n="f3.title">Offline-first com Sync automático</div></div>
             </div>
-            <p class="feature-desc">O app funciona 100% sem internet. Vendas, emissão de NF-e em contingência e controle de estoque operam offline. Quando a conexão volta, tudo sincroniza automaticamente com o servidor.</p>
+            <p class="feature-desc" data-i18n="f3.desc">O app funciona 100% sem internet. Vendas, emissão de NF-e em contingência e controle de estoque operam offline. Quando a conexão volta, tudo sincroniza automaticamente com o servidor.</p>
             <div class="feature-tags">
-                <span class="ftag">Flutter</span><span class="ftag">SQLite local</span><span class="ftag">PostgreSQL</span><span class="ftag">Sync queue</span><span class="ftag">Contingência SEFAZ</span>
+                <span class="ftag">Flutter</span><span class="ftag">SQLite local</span><span class="ftag">PostgreSQL</span><span class="ftag">Sync queue</span><span class="ftag" data-i18n="f3.tag">Contingência SEFAZ</span>
             </div>
         </div>
 
@@ -205,19 +205,22 @@
 </div>
 
 <div class="stack-section">
-    <div class="stack-title">Tecnologias do ERP Mobile</div>
+    <div class="stack-title" data-i18n="stack.title">Tecnologias do ERP Mobile</div>
     <div class="stack-pills">
         <span class="stack-pill"><i class="fas fa-mobile-alt"></i> Flutter</span>
         <span class="stack-pill"><i class="fas fa-file-invoice-dollar"></i> NF-e 4.0 / SEFAZ</span>
         <span class="stack-pill"><i class="fas fa-database"></i> PostgreSQL</span>
         <span class="stack-pill"><i class="fas fa-database"></i> SQLite (offline)</span>
         <span class="stack-pill"><i class="fab fa-node-js"></i> Node.js (API)</span>
-        <span class="stack-pill"><i class="fas fa-shield-alt"></i> Certificado A1</span>
-        <span class="stack-pill"><i class="fas fa-sync"></i> Sync automático</span>
+        <span class="stack-pill" data-i18n="stack.cert"><i class="fas fa-shield-alt"></i> Certificado A1</span>
+        <span class="stack-pill" data-i18n="stack.sync"><i class="fas fa-sync"></i> Sync automático</span>
     </div>
 </div>
 
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n/erp-demo.js"></script>
 <script>
+const T = I18N.t;
 const nfeBtn = document.getElementById('nfeBtn');
 const nfeStatus = document.getElementById('nfeStatus');
 const sefazLog = document.getElementById('sefazLog');
@@ -241,31 +244,31 @@ nfeBtn.addEventListener('click', async()=>{
     running=true;
     nfeStatus.style.display='none';
     sefazLog.innerHTML='';
-    nfeBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Gerando XML...';
+    nfeBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+T('genXml');
     nfeBtn.disabled=true;
 
-    addLog('info','Gerando XML NF-e 4.0...');
+    addLog('info',T('logXml'));
     await delay(700);
-    addLog('info','Assinando com certificado A1...');
+    addLog('info',T('logSign'));
     await delay(600);
-    addLog('info','Conectando SEFAZ-GO (webservice)...');
+    addLog('info',T('logConnect'));
     await delay(900);
     addLog('ok','→ SEFAZ: NfeAutorizacao4 · lote=001');
     await delay(1200);
     addLog('ok','← SEFAZ: cStat=100 · Autorizado o uso da NF-e');
     await delay(400);
-    addLog('ok','Chave: 35250764...4291 · Protocolo: 135240000123456');
+    addLog('ok',T('logKey'));
     await delay(300);
-    addLog('info','Gerando DANFE PDF...');
+    addLog('info',T('logDanfe'));
     await delay(500);
-    addLog('ok','NF-e armazenada · XML + DANFE disponíveis');
+    addLog('ok',T('logStored'));
 
-    nfeBtn.innerHTML='<i class="fas fa-check"></i> Autorizada!';
+    nfeBtn.innerHTML='<i class="fas fa-check"></i> '+T('authorized');
     nfeBtn.style.background='#34d399';
     nfeStatus.style.display='block';
 
     setTimeout(()=>{
-        nfeBtn.innerHTML='<i class="fas fa-paper-plane"></i> Emitir NF-e';
+        nfeBtn.innerHTML=T('nfe.btn');
         nfeBtn.style.background='';
         nfeBtn.disabled=false;
         nfeStatus.style.display='none';
