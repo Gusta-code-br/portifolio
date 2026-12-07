@@ -232,6 +232,8 @@
             ['.hero-card',                'scale', 0],
             ['.process-rail',             'left',  0],
             ['.process-stage',            'scale', 0],
+            ['.eng-card',                 'up',    0],
+            ['.term',                     'scale', 0],
             ['footer .inner, footer',     'up',    0]
         ];
         auto.forEach(([sel, kind, delay]) => {
@@ -261,7 +263,7 @@
         });
 
         // Cards com tilt/spotlight
-        $$('.proj-featured, .channel-item, .stat-item, .path-card').forEach(c => c.classList.add('fx-card'));
+        $$('.proj-featured, .channel-item, .stat-item, .path-card, .eng-card').forEach(c => c.classList.add('fx-card'));
 
         const targets = $$('[data-reveal], [data-clip], [data-split="done"]');
         if (!('IntersectionObserver' in window)) {
@@ -479,6 +481,32 @@
     }
 
     /* =========================================================
+       11b. TERMINAL — digita os comandos quando entra na tela
+    ========================================================= */
+    function terminal() {
+        const term = $('.term');
+        if (!term || REDUCED) return;
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const spec = $$('[data-term]', term).map(l => ({ el: l, html: l.innerHTML, cmd: l.hasAttribute('data-cmd') }));
+        spec.forEach(s => { s.el.innerHTML = ''; s.el.style.visibility = 'hidden'; });
+        const run = async () => {
+            for (const s of spec) {
+                s.el.style.visibility = 'visible';
+                if (s.cmd) {
+                    for (let i = 1; i <= s.html.length; i++) { s.el.textContent = s.html.slice(0, i); await wait(26 + Math.random() * 34); }
+                    await wait(280);
+                } else {
+                    s.el.innerHTML = s.html;
+                    await wait(360);
+                }
+            }
+        };
+        new IntersectionObserver((es, io) => {
+            if (es[0].isIntersecting) { io.disconnect(); run(); }
+        }, { threshold: 0.4 }).observe(term);
+    }
+
+    /* =========================================================
        12. PRELOADER
     ========================================================= */
     function preloader(done) {
@@ -564,6 +592,7 @@
         magnetic();
         scrollSystem();
         processStory();
+        terminal();
         smoothAnchors();
         loop();
         preloader(() => setTimeout(heroIntro, 120));

@@ -1,0 +1,8 @@
+{
+  "name": "portifolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de Gustavo Cruz (site estático + contador de visitas)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
