@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/ggadmin", "destination": "/api/ggadmin" },
+    { "source": "/ggadmin/", "destination": "/api/ggadmin" }
+  ]
+}

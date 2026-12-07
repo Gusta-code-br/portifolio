@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ggadmin
+Disallow: /api/
+
+Sitemap: https://gustavo-dev-aboutme.vercel.app/sitemap.xml
