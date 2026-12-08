@@ -21,10 +21,11 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg: #0a0b0f; --bg2: #0f1116; --surface: #14161c; --surface2: #1b1e26;
-            --border: rgba(255,255,255,0.07); --accent: #2f6fed; --accent2: #6ea8ff;
-            --accent-glow: rgba(47,111,237,0.18); --green: #34d399; --text: #f0f0f8;
-            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; --muted: #8b93a7; --tag-bg: rgba(47,111,237,0.12); --tag-border: rgba(47,111,237,0.3);
+            --bg: #07080b; --bg2: #0a0c11; --surface: #0e1117; --surface2: #141821;
+            --border: rgba(148,163,184,0.11); --accent: #3a7afe; --accent2: #80b3ff;
+            --accent-glow: rgba(58,122,254,0.16); --green: #34d399; --text: #eef1f7;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; --muted: #9aa3b8; --faint: #6b7386;
+            --claude: #e8885f; --tag-bg: rgba(58,122,254,0.09); --tag-border: rgba(58,122,254,0.26);
         }
         html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
@@ -347,8 +348,8 @@
         <div>
             <div class="hero-badge" data-i18n="hero.badge"><span class="dot"></span>Disponível para vagas remotas e freelas</div>
             <h1 data-i18n="hero.title">Engenheiro de software.<br>Do problema do cliente<br><em>ao sistema em produção</em></h1>
-            <p class="hero-sub" data-i18n="hero.sub">Há 5 anos transformo problemas reais de negócio em sistemas web, integrações e automações com PHP, React e Node.js. Uso Claude Code e MCP para entregar mais rápido sem abrir mão de segurança nem de código que dá para manter. Sou pleno na GDC Tecnologia, mantenho o Automind e trabalho remoto de Rio Verde (GO).</p>
-            <div class="hero-chips"><span><i class="fas fa-terminal"></i> Claude Code</span><span>MCP</span><span>Security</span><span>DevOps</span><span>Motion</span></div>
+            <p class="hero-sub" data-i18n="hero.sub">Há 5 anos transformo problemas reais de negócio em sistemas web, integrações e automações. Uso Claude Code e MCP para entregar mais rápido, com segurança e código que dá para manter.</p>
+            <div class="hero-chips"><span class="is-claude"><i class="fas fa-terminal"></i> Claude Code</span><span>MCP</span><span>Security</span><span>DevOps</span><span>Motion</span></div>
             <div class="hero-actions">
                 <a href="https://wa.me/+5564993414479" target="_blank" class="btn-main" data-i18n="hero.cta"><i class="fab fa-whatsapp"></i> Falar sobre um projeto</a>
                 <a href="#projetos" class="btn-ghost" data-i18n="hero.cta2">Ver projetos <i class="fas fa-arrow-right"></i></a>
@@ -362,11 +363,6 @@
                 <div class="stat-item"><span class="stat-label" data-i18n="hero.today">Hoje</span><span class="stat-value green" data-i18n="hero.todayVal">Full-stack pleno · GDC Tecnologia</span></div>
                 <div class="stat-item"><span class="stat-label" data-i18n="hero.focus">Foco</span><span class="stat-value" data-i18n="hero.focusVal">Sistemas, integrações e IA aplicada</span></div>
                 <div class="stat-item"><span class="stat-label" data-i18n="hero.format">Formato</span><span class="stat-value" data-i18n="hero.formatVal">Remoto · vaga ou freela</span></div>
-            </div>
-            <div class="stack-pills">
-                <span class="stack-pill">PHP</span><span class="stack-pill">CodeIgniter</span><span class="stack-pill">React</span>
-                <span class="stack-pill">Inertia.js</span><span class="stack-pill">Node.js</span><span class="stack-pill">TypeScript</span>
-                <span class="stack-pill">PostgreSQL</span><span class="stack-pill">MySQL</span><span class="stack-pill">Tailwind</span>
             </div>
         </div>
     </div>
@@ -385,32 +381,15 @@
                 <p class="about-text" data-i18n="about.p2">Fora do expediente, desenvolvo o <strong>Automind</strong>, sistema que algumas garagens já usam para controlar a preparação dos seminovos, e participo da <strong>VendeUnomas</strong>, plataforma de atendimento e vendas pelo WhatsApp com IA. Os dois estão em produção.</p>
                 <p class="about-text" data-i18n="about.p3">Gosto de trabalhar perto de quem usa o sistema. Os anos dando aula me ensinaram a explicar decisão técnica sem jargão, o que ajuda tanto dentro de um time quanto com cliente de freela.</p>
             </div>
-            <div>
-                <div class="sec-label" style="margin-top:0.5rem;" data-i18n="about.daily">Uso no dia a dia</div>
-                <div class="skills-wrap">
-                    <span class="skill-chip"><i class="fab fa-php"></i> PHP / CodeIgniter</span>
-                    <span class="skill-chip"><i class="fab fa-react"></i> React</span>
-                    <span class="skill-chip"><i class="fas fa-link"></i> Inertia.js</span>
-                    <span class="skill-chip"><i class="fab fa-js"></i> JavaScript / TypeScript</span>
-                    <span class="skill-chip"><i class="fab fa-node-js"></i> Node.js / Express</span>
-                    <span class="skill-chip"><i class="fas fa-wind"></i> Tailwind</span>
-                    <span class="skill-chip"><i class="fab fa-bootstrap"></i> Bootstrap</span>
-                    <span class="skill-chip"><i class="fas fa-database"></i> PostgreSQL</span>
-                    <span class="skill-chip"><i class="fas fa-database"></i> MySQL</span>
-                    <span class="skill-chip"><i class="fas fa-layer-group"></i> Prisma</span>
-                    <span class="skill-chip"><i class="fab fa-git-alt"></i> Git / GitHub</span>
-                </div>
-                <div class="sec-label" style="margin-top:2rem;" data-i18n="about.also">Já trabalhei com</div>
-                <div class="skills-wrap">
-                    <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
-                    <span class="skill-chip"><i class="fas fa-mobile-alt"></i> Flutter</span>
-                    <span class="skill-chip"><i class="fab fa-java"></i> Java</span>
-                    <span class="skill-chip"><i class="fab fa-whatsapp"></i> WhatsApp Cloud API</span>
-                    <span class="skill-chip"><i class="fas fa-robot"></i> MCP / OpenAI</span>
-                    <span class="skill-chip"><i class="fas fa-file-invoice"></i> NF-e / SEFAZ</span>
-                    <span class="skill-chip"><i class="fas fa-map-marked-alt"></i> Google Maps API</span>
-                    <span class="skill-chip"><i class="fas fa-mobile-screen"></i> PWA / Web Push</span>
-                </div>
+            <div class="stack-panel">
+                <div class="sec-label" data-i18n="about.stack">Stack</div>
+                <dl class="stack-list">
+                    <div class="stack-row"><dt>back-end</dt><dd>PHP · CodeIgniter · Node.js · Express · Python · Java</dd></div>
+                    <div class="stack-row"><dt>front-end</dt><dd>React · Inertia.js · TypeScript · Tailwind · Bootstrap · Flutter</dd></div>
+                    <div class="stack-row"><dt data-i18n="stack.data">dados</dt><dd>PostgreSQL · MySQL · Prisma</dd></div>
+                    <div class="stack-row"><dt data-i18n="stack.ai">IA e integrações</dt><dd>Claude Code · MCP · OpenAI · WhatsApp Cloud API · NF-e / SEFAZ · Google Maps</dd></div>
+                    <div class="stack-row"><dt data-i18n="stack.ship">entrega</dt><dd>Git · GitHub · Docker · Vercel · PWA / Web Push</dd></div>
+                </dl>
             </div>
         </div>
     </div>

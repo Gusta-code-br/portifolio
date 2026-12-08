@@ -40,10 +40,8 @@
         bg.innerHTML =
             '<div class="fx-aurora a1"></div>' +
             '<div class="fx-aurora a2"></div>' +
-            '<div class="fx-aurora a3"></div>' +
             '<div class="fx-grid"></div>' +
-            '<div class="fx-spot"></div>' +
-            '<div class="fx-grain"></div>';
+            '<div class="fx-spot"></div>';
         document.body.appendChild(bg);
         return bg.querySelector('.fx-spot');
     }
@@ -221,29 +219,43 @@
             ['.sec-label',                'up',    0],
             ['.sec-desc',                 'up',   .12],
             ['.about-text',               'up',   .06],
-            ['.skills-wrap',              'up',   .1],
+            ['.stack-row',                'up',   .05],
             ['.proj-featured',            'blur',  0],
-            ['.tl-item',                  'left',  0],
-            ['.path-card',                'up',    0],
-            ['.contact-form-wrap',        'right', 0],
-            ['.contact-channels',         'left',  0],
-            ['.channel-item',             'up',    0],
+            ['.tl-item',                  'rise',  0],
+            ['.path-card',                'rise',  0],
+            ['.contact-form-wrap',        'rise',  0],
+            ['.contact-channels',         'up',    0],
             ['.marquee',                  'scale', 0],
             ['.hero-card',                'scale', 0],
             ['.process-rail',             'left',  0],
             ['.process-stage',            'scale', 0],
-            ['.pcard',                    'up',    0],
-            ['.eng-row',                  'up',    0],
+            ['.pcard',                    'rise',  0],
+            ['.eng-row',                  'rise',  0],
             ['.term',                     'scale', 0],
             ['footer .inner, footer',     'up',    0]
         ];
+        // Atraso escalonado entre irmãos (não pela página inteira)
         auto.forEach(([sel, kind, delay]) => {
-            $$(sel).forEach((n, i) => {
+            $$(sel).forEach(n => {
                 if (n.hasAttribute('data-reveal')) return;
+                const sibs = n.parentElement ? Array.from(n.parentElement.children).filter(c => c.matches(sel)) : [n];
+                const i = Math.min(sibs.indexOf(n), 6);
                 n.setAttribute('data-reveal', kind);
-                n.style.setProperty('--d', (delay + i * 0.08) + 's');
+                n.style.setProperty('--d', (delay + i * 0.09) + 's');
             });
         });
+
+        // Linha de abertura de cada seção
+        if ('IntersectionObserver' in window) {
+            const so = new IntersectionObserver(es => es.forEach(e => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-seen');
+                so.unobserve(e.target);
+            }), { rootMargin: '0px 0px -25% 0px' });
+            $$('body > section[id]').forEach(s => so.observe(s));
+        } else {
+            $$('body > section[id]').forEach(s => s.classList.add('is-seen'));
+        }
 
         // Títulos com split
         $$('.sec-title, .hero h1').forEach(h => {
@@ -252,19 +264,13 @@
             h.style.opacity = '1';
         });
 
-        // Stagger interno de listas
-        $$('.skills-wrap').forEach(w => {
-            $$('.skill-chip', w).forEach((c, i) => {
-                c.setAttribute('data-reveal', 'scale');
-                c.style.setProperty('--d', (i * 0.035) + 's');
-            });
-        });
+        // Stagger interno das tags
         $$('.proj-tags').forEach(w => {
             $$('.proj-tag', w).forEach((c, i) => c.style.setProperty('--d', (i * 0.03) + 's'));
         });
 
         // Cards com tilt/spotlight
-        $$('.proj-featured, .pcard, .channel-item, .stat-item, .path-card').forEach(c => c.classList.add('fx-card'));
+        $$('.proj-featured, .pcard, .path-card').forEach(c => c.classList.add('fx-card'));
 
         const targets = $$('[data-reveal], [data-clip], [data-split="done"]');
         if (!('IntersectionObserver' in window)) {

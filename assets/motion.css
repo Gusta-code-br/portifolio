@@ -813,3 +813,131 @@ body.cur-hidden .cur-dot, body.cur-hidden .cur-ring { opacity: 0; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-actions a { justify-content: center; }
 }
+
+
+
+/* =============================================================
+   REFINAMENTO VISUAL — ritmo, cor e limpeza
+   Azul fica para ações e destaques; verde para "no ar"; laranja só
+   para o que é Claude. Tags e metadados descem para tons neutros.
+   ============================================================= */
+
+/* Reveal "rise": sobe, ganha foco e escala ao mesmo tempo */
+[data-reveal="rise"] { transform: translate3d(0, 32px, 0) scale(.985); filter: blur(6px); }
+
+/* Linha que se desenha no topo de cada seção ao entrar na tela */
+body > section[id]::after {
+    content: ''; position: absolute; top: 0; left: 50%; height: 1px;
+    width: min(1160px, 92vw);
+    background: linear-gradient(90deg, transparent, rgba(128,179,255,.34) 30%, rgba(52,211,153,.26) 70%, transparent);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 1.6s var(--e-expo);
+    pointer-events: none;
+}
+body > section[id].is-seen::after { transform: translateX(-50%) scaleX(1); }
+
+/* Fundo mais calmo */
+.fx-grid {
+    background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+}
+.fx-aurora { opacity: .22; }
+
+/* Foco visível para teclado */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 8px;
+}
+
+/* ---------- Hero ---------- */
+.hero-chips span { color: var(--muted); background: rgba(148,163,184,.06); border-color: rgba(148,163,184,.16); }
+.hero-chips span.is-claude { color: var(--claude); background: rgba(232,136,95,.1); border-color: rgba(232,136,95,.32); }
+.hero-sub { max-width: 540px; }
+.hero-card { background: linear-gradient(180deg, rgba(20,24,33,.92), rgba(14,17,23,.92)); }
+.hero-card .stat-row { gap: 0; }
+.hero-card .stat-item {
+    background: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--border);
+    padding: 1.05rem .15rem;
+    opacity: 0; transform: translate3d(0, 14px, 0);
+    transition: opacity .8s var(--e-expo), transform 1s var(--e-expo);
+}
+.hero-card .stat-item:last-child { border-bottom: 0; }
+.hero-card.is-in .stat-item { opacity: 1; transform: none; }
+.hero-card.is-in .stat-item:nth-child(1) { transition-delay: .45s; }
+.hero-card.is-in .stat-item:nth-child(2) { transition-delay: .55s; }
+.hero-card.is-in .stat-item:nth-child(3) { transition-delay: .65s; }
+.hero-card.is-in .stat-item:nth-child(4) { transition-delay: .75s; }
+
+/* ---------- Sobre: stack em lista ---------- */
+.stack-panel { padding-top: .4rem; }
+.stack-list { margin-top: 1.1rem; }
+.stack-row {
+    position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 1.2rem;
+    padding: 1.05rem 0;
+}
+.stack-row::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--border); transform: scaleX(0); transform-origin: left;
+    transition: transform 1.2s var(--e-expo) var(--d, 0s);
+}
+.stack-row.is-in::after { transform: none; }
+.stack-row dt {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent2); padding-top: .22rem; transition: color .3s;
+}
+.stack-row dd { color: var(--text); font-size: .98rem; line-height: 1.6; }
+.stack-row:hover dt { color: var(--green); }
+@media (max-width: 600px) {
+    .stack-row { grid-template-columns: 1fr; gap: .3rem; }
+}
+
+/* ---------- Projetos ---------- */
+.pcard {
+    padding: 1.7rem; gap: 1rem;
+    background: linear-gradient(180deg, var(--surface), rgba(14,17,23,.55));
+}
+.pcard:hover { border-color: rgba(128,179,255,.32) !important; box-shadow: 0 30px 60px -34px rgba(58,122,254,.4); }
+.pcard-desc { font-size: .93rem; }
+.pcard .proj-icon { transition: transform .6s var(--e-back), box-shadow .4s; }
+.pcard:hover .proj-icon { transform: translateY(-3px) rotate(-6deg); box-shadow: 0 10px 24px -8px rgba(58,122,254,.55); }
+.pcard .proj-impact { background: none; padding: 0; font-size: .84rem; }
+.proj-tag { background: transparent; border-color: rgba(148,163,184,.16); color: var(--muted); }
+.pcard .proj-tag:nth-child(n+4) { display: none; }
+
+/* ---------- Experiência: tags viram uma linha discreta ---------- */
+.tl-tags { gap: 0; }
+.tl-tag { background: none; border: 0; padding: 0; font-size: .76rem; color: var(--faint); }
+.tl-tag:not(:last-child)::after { content: '·'; margin: 0 .55rem; color: rgba(148,163,184,.35); }
+.tl-tag:nth-child(n+7) { display: none; }
+.tl-tag:nth-child(6)::after { content: none; }
+
+/* ---------- Contato ---------- */
+.path-link i { transition: transform .4s var(--e-back); }
+.path-card:hover .path-link i { transform: translateX(5px); }
+.contact-channels { gap: 0; border-top: 1px solid var(--border); }
+.contact-channels .channel-item {
+    background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+    padding: 1rem .2rem; transition: transform .45s var(--e-expo);
+}
+.contact-channels .channel-item:hover { border-color: var(--border); transform: translateX(6px); }
+.contact-channels .channel-icon { width: 38px; height: 38px; }
+
+/* Ícones de seta dos botões andam no hover */
+.btn-ghost i.fa-arrow-right { transition: transform .4s var(--e-back); }
+.btn-ghost:hover i.fa-arrow-right { transform: translateX(4px); }
+
+/* Grade de projetos equilibrada: 3 em cima, 2 maiores embaixo */
+@media (min-width: 1101px) {
+    .proj-grid { grid-template-columns: repeat(6, 1fr); }
+    .proj-grid > .pcard { grid-column: span 2; }
+    .proj-grid > .pcard:nth-child(4), .proj-grid > .pcard:nth-child(5) { grid-column: span 3; }
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+    .proj-grid > .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-card .stat-item { opacity: 1; transform: none; }
+    .stack-row::after { transform: none; }
+    body > section[id]::after { transform: translateX(-50%); }
+}
