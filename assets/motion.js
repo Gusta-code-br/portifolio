@@ -419,19 +419,38 @@
 
     /* =========================================================
        9. NARRATIVA PINNED (seção Processo)
-       Uma cena SVG única que se desenha conforme o scroll:
-         data-draw="a b"      traço desenhado entre o progresso a e b
+       Uma cena SVG em 3 camadas que se monta conforme o scroll:
+         data-draw="a b"       traço desenhado entre o progresso a e b
          data-show="a b [c d]" aparece entre a e b (e some entre c e d)
-         data-fx="scale"      aparece crescendo em vez de subindo
-       O progresso é interpolado a cada frame para o movimento
-       ficar contínuo mesmo com scroll de roda "em degraus".
+         data-fx="scale"       aparece crescendo em vez de subindo
+         data-pulse="t"        anel de luz dispara quando o progresso passa t
+         .jr-st[data-st=n]     etapa n: fica em foco enquanto é montada
+       No desktop uma "câmera" percorre as etapas com zoom e inclinação
+       3D e, no fim, se afasta para mostrar o fluxo inteiro.
     ========================================================= */
-    function sceneRenderer(scene) {
+    // Fim de cada etapa: papel, computador+código, git, IA, nuvem, servidor, banco
+    const STAGE_ENDS = [.14, .43, .57, .67, .77, .86, 1.01];
+
+    // Câmera: [progresso, foco x, foco y, zoom, inclinação X°, giro Y°]
+    const CAMERA = [
+        [0.00, 112, 152, 1.85, 16, -16],
+        [0.12, 118, 152, 1.75, 15, -13],
+        [0.24, 396, 150, 1.55, 14,  -6],
+        [0.40, 396, 128, 1.95, 10,   0],
+        [0.52, 430, 378, 1.75, 16,   8],
+        [0.63, 142, 385, 1.75, 18,  12],
+        [0.74, 160, 560, 1.70, 20,   6],
+        [0.83, 342, 555, 1.75, 20,  -2],
+        [0.91, 472, 555, 1.75, 18,  -8],
+        [0.99, 280, 330, 0.94, 20,  -9]
+    ];
+
+    function sceneRenderer(root) {
         const ease = t => 1 - Math.pow(1 - t, 3);
         const local = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
         const parts = [];
 
-        $$('[data-draw]', scene).forEach(n => {
+        $$('[data-draw]', root).forEach(n => {
             const [a, b] = n.getAttribute('data-draw').split(/\s+/).map(Number);
             let len = 0;
             try { len = Math.ceil(n.getTotalLength()) + 1; } catch (e) { return; }
@@ -446,7 +465,7 @@
             });
         });
 
-        $$('[data-show]', scene).forEach(n => {
+        $$('[data-show]', root).forEach(n => {
             const [a, b, c, d] = n.getAttribute('data-show').split(/\s+/).map(Number);
             const scale = n.getAttribute('data-fx') === 'scale';
             let last = -1;
@@ -462,10 +481,50 @@
             });
         });
 
+        // Anéis de luz: disparam ao cruzar o limite para a frente
+        $$('[data-pulse]', root).forEach(n => {
+            const at = Number(n.getAttribute('data-pulse'));
+            let past = null;
+            parts.push(p => {
+                const now = p >= at;
+                if (now === past) return;
+                if (now && past === false) {
+                    n.classList.remove('go');
+                    void n.getBoundingClientRect();
+                    n.classList.add('go');
+                } else if (!now) {
+                    n.classList.remove('go');
+                }
+                past = now;
+            });
+        });
+
+        // Etapa em foco
+        const stages = $$('.jr-st', root);
+        let lastStage = -2;
+        parts.push(p => {
+            let s = STAGE_ENDS.findIndex(e => p < e);
+            if (p > .94) s = -1;               // tudo pronto: nada esmaece
+            if (s === lastStage) return;
+            lastStage = s;
+            root.classList.toggle('is-focus', s >= 0);
+            stages.forEach(g => g.classList.toggle('is-cur', Number(g.getAttribute('data-st')) === s));
+        });
+
         return p => {
             for (let i = 0; i < parts.length; i++) parts[i](p);
-            scene.classList.toggle('is-live', p > .94);
+            root.classList.toggle('is-live', p > .94);
         };
+    }
+
+    // Interpola a câmera entre os quadros-chave com curva suave
+    function cameraAt(p) {
+        const smooth = t => t * t * (3 - 2 * t);
+        let i = 0;
+        while (i < CAMERA.length - 2 && p > CAMERA[i + 1][0]) i++;
+        const A = CAMERA[i], B = CAMERA[i + 1];
+        const t = smooth(clamp((p - A[0]) / (B[0] - A[0]), 0, 1));
+        return A.map((v, k) => (k === 0 ? p : lerp(v, B[k], t)));
     }
 
     function processStory() {
@@ -473,9 +532,10 @@
         if (!track) return;
         const steps   = $$('.p-step', track);
         const barFill = $('.process-bar', track);
-        const scene   = $('.jr-scene', track);
+        const cam     = $('.jr-cam', track);
+        const world   = $('.jr-world', track);
         if (!steps.length) return;
-        const render = scene ? sceneRenderer(scene) : () => {};
+        const render = cam ? sceneRenderer(cam) : () => {};
         const STOPS = [.33, .66];   // onde cada etapa do texto termina
         const MIDS  = [.16, .5, .84];
 
@@ -496,16 +556,38 @@
             return;
         }
 
-        // Celular: sem pin. A cena se desenha conforme ela atravessa a tela,
-        // do momento em que aparece até estar inteira à vista.
+        // Celular: sem pin e sem câmera. A cena se desenha conforme ela
+        // atravessa a tela, do momento em que aparece até estar inteira à vista.
         const mobile = matchMedia('(max-width: 860px)').matches;
         if (mobile) steps.forEach(s => s.classList.add('is-on'));
+        const useCamera = !mobile && world;
+        if (useCamera) cam.classList.add('has-camera');
+
+        // Mouse inclina a cena de leve (só desktop)
+        let mx = 0, my = 0, tmx = 0, tmy = 0;
+        if (useCamera && FINE_POINTER) {
+            cam.parentElement.addEventListener('pointermove', e => {
+                const r = cam.getBoundingClientRect();
+                tmx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+                tmy = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+            });
+            cam.parentElement.addEventListener('pointerleave', () => { tmx = 0; tmy = 0; });
+        }
+
+        const placeCamera = p => {
+            const [, cx, cy, z, rx, ry] = cameraAt(p);
+            const k = world.clientWidth / 560;
+            world.style.transformOrigin = `${(cx / 5.6).toFixed(2)}% ${(cy / 6.4).toFixed(2)}%`;
+            world.style.transform =
+                `translate3d(${((280 - cx) * k).toFixed(1)}px, ${((320 - cy) * k).toFixed(1)}px, 0) ` +
+                `rotateX(${(rx - my * 5).toFixed(2)}deg) rotateY(${(ry + mx * 7).toFixed(2)}deg) scale(${z.toFixed(3)})`;
+        };
 
         let target = 0, cur = 0;
         const measure = () => {
             if (mobile) {
-                if (!scene) return;
-                const r = scene.getBoundingClientRect();
+                if (!cam) return;
+                const r = cam.getBoundingClientRect();
                 target = clamp((innerHeight * .92 - r.top) / (r.height * 1.05), 0, 1);
                 return;
             }
@@ -515,15 +597,25 @@
         measure();
         cur = target;
         render(cur);
+        if (useCamera) placeCamera(cur);
         if (!mobile) setActive(stepAt(cur));
         addEventListener('scroll', measure, { passive: true });
-        addEventListener('resize', measure);
+        addEventListener('resize', () => { measure(); if (useCamera) placeCamera(cur); });
 
         onTick(() => {
             const d = target - cur;
-            if (Math.abs(d) < .0004) return;
-            cur += d * .12;
-            render(cur);
+            const moving = Math.abs(d) >= .0004;
+            const tilting = useCamera && (Math.abs(tmx - mx) > .001 || Math.abs(tmy - my) > .001);
+            if (!moving && !tilting) return;
+            if (moving) {
+                cur += d * .1;
+                render(cur);
+            }
+            if (useCamera) {
+                mx += (tmx - mx) * .08;
+                my += (tmy - my) * .08;
+                placeCamera(cur);
+            }
             if (mobile) return;
             if (barFill) barFill.style.setProperty('--pp', cur.toFixed(3));
             setActive(stepAt(cur));
