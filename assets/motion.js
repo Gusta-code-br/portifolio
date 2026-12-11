@@ -7,6 +7,7 @@
 (() => {
     'use strict';
 
+    const SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const $  = (s, c = document) => c.querySelector(s);
@@ -527,6 +528,22 @@
         return A.map((v, k) => (k === 0 ? p : lerp(v, B[k], t)));
     }
 
+    // Cena 3D (WebGL2): baixada só quando a seção se aproxima da tela.
+    // Sem WebGL2, ou se o carregamento falhar, a cena SVG continua.
+    function process3D(stage, track) {
+        if (!stage || !('IntersectionObserver' in window)) return;
+        let ok = false;
+        try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+        if (!ok) return;
+        new IntersectionObserver((es, io) => {
+            if (!es.some(e => e.isIntersecting)) return;
+            io.disconnect();
+            import(new URL('process3d.js', SCRIPT_URL).href)
+                .then(m => m.mount({ stage, track, reduced: REDUCED }))
+                .catch(() => {});
+        }, { rootMargin: '900px 0px' }).observe(stage);
+    }
+
     function processStory() {
         const track = $('.process-track');
         if (!track) return;
@@ -535,7 +552,11 @@
         const cam     = $('.jr-cam', track);
         const world   = $('.jr-world', track);
         if (!steps.length) return;
-        const render = cam ? sceneRenderer(cam) : () => {};
+        const stage   = $('.process-stage', track);
+        const svgRender = cam ? sceneRenderer(cam) : () => {};
+        // a cena 3D (process3d.js) lê o progresso daqui
+        const render = p => { track.procP = p; svgRender(p); };
+        process3D(stage, track);
         const STOPS = [.33, .66];   // onde cada etapa do texto termina
         const MIDS  = [.16, .5, .84];
 
@@ -575,6 +596,7 @@
         }
 
         const placeCamera = p => {
+            if (stage && stage.classList.contains('is-3d')) return;
             const [, cx, cy, z, rx, ry] = cameraAt(p);
             const k = world.clientWidth / 560;
             world.style.transformOrigin = `${(cx / 5.6).toFixed(2)}% ${(cy / 6.4).toFixed(2)}%`;
