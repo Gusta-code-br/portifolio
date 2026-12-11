@@ -1031,13 +1031,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .process-stage.is-3d .p3d { opacity: 1; }
 .process-stage.is-3d .jr-cam { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
-@media (min-width: 861px) {
-    .p3d {
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-                            linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-        -webkit-mask-composite: source-in;
-                mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-                            linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-                mask-composite: intersect;
-    }
+.p3d {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+                        linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+                        linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+            mask-composite: intersect;
 }

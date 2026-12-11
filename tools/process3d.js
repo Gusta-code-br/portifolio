@@ -14,8 +14,11 @@ import {
     BufferGeometry, Float32BufferAttribute, Shape, CubicBezierCurve3, Vector3, Color, Object3D,
     InstancedMesh, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, PointsMaterial,
     SpriteMaterial, ShaderMaterial, CanvasTexture, HemisphereLight, DirectionalLight, PointLight,
-    SRGBColorSpace, ACESFilmicToneMapping, AdditiveBlending, PMREMGenerator, BackSide, DoubleSide
+    SRGBColorSpace, NeutralToneMapping, AdditiveBlending, PMREMGenerator, BackSide, DoubleSide,
+    MeshPhysicalMaterial, ShadowMaterial, PCFShadowMap, WebGLRenderTarget, HalfFloatType,
+    OrthographicCamera, NoBlending, Vector2
 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const C = {
     accent: 0x3a7afe, accent2: 0x80b3ff, green: 0x34d399, claude: 0xe8885f,
@@ -64,10 +67,11 @@ function canvas(w, h) {
     c.width = w; c.height = h;
     return [c, c.getContext('2d')];
 }
+let ANISO = 4;
 function tex(c) {
     const t = new CanvasTexture(c);
     t.colorSpace = SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = ANISO;
     return t;
 }
 function radialTex(inner, outer) {
@@ -79,23 +83,23 @@ function radialTex(inner, outer) {
 }
 
 function textSprite(text, { color = '#9aa3b8', dot = '#3a7afe', h = 0.36, weight = 500 } = {}) {
-    const fs = 64, padX = 24;
+    const fs = 84, padX = 30, H = 136;
     const font = `${weight} ${fs}px "Space Grotesk", Inter, system-ui, sans-serif`;
     let [c, g] = canvas(8, 8);
     g.font = font;
     const w = Math.ceil(g.measureText(text).width) + padX * 2 + (dot ? 44 : 0);
-    [c, g] = canvas(w, 104);
+    [c, g] = canvas(w + (dot ? 14 : 0), H);
     g.font = font; g.textBaseline = 'middle';
     let x = padX;
     if (dot) {
-        g.fillStyle = dot; g.shadowColor = dot; g.shadowBlur = 16;
-        g.beginPath(); g.arc(x + 9, 54, 9, 0, PI * 2); g.fill();
-        g.shadowBlur = 0; x += 44;
+        g.fillStyle = dot; g.shadowColor = dot; g.shadowBlur = 20;
+        g.beginPath(); g.arc(x + 12, H / 2, 12, 0, PI * 2); g.fill();
+        g.shadowBlur = 0; x += 58;
     }
-    g.fillStyle = color; g.fillText(text, x, 56);
+    g.fillStyle = color; g.fillText(text, x, H / 2 + 3);
     const m = new SpriteMaterial({ map: tex(c), transparent: true, depthWrite: false, opacity: 0 });
     const s = new Sprite(m);
-    s.scale.set(h * w / 104, h, 1);
+    s.scale.set(h * c.width / H, h, 1);
     s.renderOrder = 10;
     return s;
 }
@@ -126,14 +130,20 @@ function makeEnv(renderer) {
 }
 
 /* ---------- materiais ---------- */
-const bodyMat = (color = C.body, o = {}) => new MeshStandardMaterial({ color, metalness: .5, roughness: .36, ...o });
-const nodeMat = color => new MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .55, metalness: .1, roughness: .28 });
+const bodyMat = (color = C.body, o = {}) => new MeshPhysicalMaterial({ color, metalness: .5, roughness: .36, clearcoat: .35, clearcoatRoughness: .25, ...o });
+const nodeMat = color => new MeshPhysicalMaterial({ color, emissive: color, emissiveIntensity: .7, metalness: .1, roughness: .25, clearcoat: 1, clearcoatRoughness: .1 });
+// Caixa com cantos arredondados; o contorno usa a caixa reta equivalente
+function rbox(w, h, d, r = .04, seg = 3) {
+    const g = new RoundedBoxGeometry(w, h, d, seg, r);
+    g.userData.sharp = new BoxGeometry(w, h, d);
+    return g;
+}
 const glowMat = (color, intensity = 1.6) => new MeshStandardMaterial({
     color, emissive: color, emissiveIntensity: intensity, metalness: 0, roughness: .4, toneMapped: false
 });
 function addEdges(mesh, color = C.accent2, opacity = .28) {
     const m = new LineBasicMaterial({ color, transparent: true, opacity, toneMapped: false });
-    mesh.add(new LineSegments(new EdgesGeometry(mesh.geometry, 28), m));
+    mesh.add(new LineSegments(new EdgesGeometry(mesh.geometry.userData.sharp || mesh.geometry, 28), m));
     return m;
 }
 function roundRect(w, h, r) {
@@ -143,6 +153,95 @@ function roundRect(w, h, r) {
     s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
     s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
     return s;
+}
+
+/* ---------- pós-processamento ----------
+   Cena em HDR (meio-float, MSAA) → filtro de brilho → cadeia de mips
+   (downsample de 13 amostras / upsample em tenda) → composição com tone
+   mapping, conversão sRGB e dithering. O alfa sai da cena + brilho, então
+   o canvas continua transparente sobre o fundo da página. */
+function makePost(renderer, mobile) {
+    const ext = renderer.extensions;
+    if (!ext.has('EXT_color_buffer_float') && !ext.has('EXT_color_buffer_half_float')) return null;
+    const rt = (o = {}) => new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false, ...o });
+    const sceneRT = rt({ depthBuffer: true, samples: mobile ? 2 : 4 });
+    const N = mobile ? 4 : 5;
+    const mips = Array.from({ length: N + 1 }, () => rt());
+    const tri = new BufferGeometry();
+    tri.setAttribute('position', new Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+    tri.setAttribute('uv', new Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
+    const quad = new Mesh(tri);
+    quad.frustumCulled = false;
+    const fs = new Scene();
+    fs.add(quad);
+    const ortho = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+    const HEAD = `uniform sampler2D tMap; uniform vec2 uTexel; varying vec2 vUv;
+        vec3 t(vec2 o){ return texture2D(tMap, vUv + o * uTexel).rgb; }`;
+    const mat = (frag, uniforms = {}, o = {}) => new ShaderMaterial({
+        vertexShader: VS, fragmentShader: HEAD + frag, depthTest: false, depthWrite: false,
+        blending: NoBlending, toneMapped: false,
+        uniforms: { tMap: { value: null }, uTexel: { value: new Vector2() }, ...uniforms }, ...o
+    });
+    const prefilter = mat(`uniform float uThreshold, uKnee;
+        void main(){
+            vec3 c = (t(vec2(-1.,-1.)) + t(vec2(1.,-1.)) + t(vec2(-1.,1.)) + t(vec2(1.,1.))) * .25;
+            float br = max(c.r, max(c.g, c.b));
+            float rq = clamp(br - uThreshold + uKnee, 0., 2. * uKnee); rq = rq * rq / (4. * uKnee + 1e-4);
+            c *= max(rq, br - uThreshold) / max(br, 1e-4);
+            gl_FragColor = vec4(min(c, vec3(10.)), 1.);
+        }`, { uThreshold: { value: .92 }, uKnee: { value: .4 } });
+    const down = mat(`void main(){
+            vec3 a = t(vec2(-2.,-2.)), b = t(vec2(0.,-2.)), c = t(vec2(2.,-2.));
+            vec3 d = t(vec2(-1.,-1.)), e = t(vec2(1.,-1.));
+            vec3 f = t(vec2(-2.,0.)), g = t(vec2(0.)), h = t(vec2(2.,0.));
+            vec3 i = t(vec2(-1.,1.)), j = t(vec2(1.,1.));
+            vec3 k = t(vec2(-2.,2.)), l = t(vec2(0.,2.)), m = t(vec2(2.,2.));
+            gl_FragColor = vec4((d + e + i + j) * .125 + (a + b + f + g + b + c + g + h + f + g + k + l + g + h + l + m) * .03125, 1.);
+        }`);
+    const up = mat(`uniform float uWeight;
+        void main(){
+            vec3 s = t(vec2(-1.,-1.)) + t(vec2(1.,-1.)) + t(vec2(-1.,1.)) + t(vec2(1.,1.))
+                   + 2. * (t(vec2(0.,-1.)) + t(vec2(-1.,0.)) + t(vec2(1.,0.)) + t(vec2(0.,1.))) + 4. * t(vec2(0.));
+            gl_FragColor = vec4(s / 16. * uWeight, 1.);
+        }`, { uWeight: { value: .72 } }, { blending: AdditiveBlending, transparent: true });
+    const comp = mat(`uniform sampler2D tBloom; uniform float uStrength, uTime;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+            vec4 sc = texture2D(tMap, vUv);
+            vec3 b = texture2D(tBloom, vUv).rgb * uStrength;
+            gl_FragColor = vec4(sc.rgb + b, clamp(sc.a + max(b.r, max(b.g, b.b)), 0., 1.));
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+            gl_FragColor.rgb += (hash(gl_FragCoord.xy + fract(uTime) * 61.) - .5) / 255. * step(.004, gl_FragColor.a);
+        }`, { tBloom: { value: null }, uStrength: { value: mobile ? .55 : .7 }, uTime: { value: 0 } }, { toneMapped: true });
+
+    const size = new Vector2();
+    const pass = (m, src, target) => {
+        quad.material = m;
+        m.uniforms.tMap.value = src.texture;
+        m.uniforms.uTexel.value.set(1 / src.width, 1 / src.height);
+        renderer.setRenderTarget(target);
+        renderer.render(fs, ortho);
+    };
+    return {
+        setSize() {
+            renderer.getDrawingBufferSize(size);
+            sceneRT.setSize(size.x, size.y);
+            mips.forEach((m, i) => m.setSize(Math.max(1, Math.ceil(size.x / 2 ** (i + 1))), Math.max(1, Math.ceil(size.y / 2 ** (i + 1)))));
+        },
+        render(scene, camera, time) {
+            renderer.setRenderTarget(sceneRT);
+            renderer.clear();
+            renderer.render(scene, camera);
+            pass(prefilter, sceneRT, mips[0]);
+            for (let i = 1; i <= N; i++) pass(down, mips[i - 1], mips[i]);
+            for (let i = N; i >= 1; i--) pass(up, mips[i], mips[i - 1]);
+            comp.uniforms.tBloom.value = mips[0].texture;
+            comp.uniforms.uTime.value = time;
+            pass(comp, sceneRT, null);
+        }
+    };
 }
 
 export async function mount(opts) {
@@ -163,10 +262,15 @@ function build({ stage, track, reduced = false }) {
     const mobile = matchMedia('(max-width: 860px)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.8));
-    renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMappingExposure = 1.0;
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = PCFShadowMap;
+    ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const post = makePost(renderer, mobile);
+    renderer.autoClear = !post;
 
     const cv = renderer.domElement;
     cv.className = 'p3d';
@@ -188,9 +292,20 @@ function build({ stage, track, reduced = false }) {
 
     /* ---------- luz ---------- */
     scene.add(new HemisphereLight(0x9cc0ff, 0x05070a, .6));
-    const key = new DirectionalLight(0xffffff, 1.6);
-    key.position.set(-6, 12, 9);
-    scene.add(key);
+    const key = new DirectionalLight(0xffffff, 1.7);
+    key.position.set(-9, 18, 13.5);
+    key.target.position.set(.6, 0, 1);
+    key.castShadow = true;
+    key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+    Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 4, far: 48 });
+    key.shadow.bias = -.0004;
+    key.shadow.normalBias = .025;
+    key.shadow.radius = 5;
+    scene.add(key, key.target);
+    const shadowFloor = new Mesh(new PlaneGeometry(46, 46), new ShadowMaterial({ opacity: .5, depthWrite: false }));
+    shadowFloor.rotation.x = -PI / 2; shadowFloor.position.y = .004;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
     const rim = new DirectionalLight(C.accent, 2.0);
     rim.position.set(7, 5, -10);
     scene.add(rim);
@@ -220,7 +335,7 @@ function build({ stage, track, reduced = false }) {
         const s = new Mesh(new PlaneGeometry(sx, sz), m);
         s.rotation.x = -PI / 2; s.position.set(x, .012, z);
         scene.add(s);
-        parts.push(p => { m.opacity = .75 * easeOut(win(p, a, b)); });
+        parts.push(p => { m.opacity = .5 * easeOut(win(p, a, b)); });
     }
 
     // Faz um objeto surgir com um "pop" (ou caindo) e acende o contorno durante a montagem
@@ -262,7 +377,7 @@ function build({ stage, track, reduced = false }) {
         const glow = new Mesh(new PlaneGeometry(r * 2.4, r * 2.4 * sz), gm);
         glow.rotation.x = -PI / 2; glow.position.y = .015;
         parent.add(ring, glow);
-        parts.push(p => { const t = easeOut(win(p, a, b)); m.opacity = .5 * t; gm.opacity = .32 * t; });
+        parts.push(p => { const t = easeOut(win(p, a, b)); m.opacity = .5 * t; gm.opacity = .16 * t; });
     }
 
     function pulse(at, x, z, r) {
@@ -329,7 +444,8 @@ function build({ stage, track, reduced = false }) {
             seg.push({ si, a, b: q, len, at: total });
             total += len;
         }));
-        const [sc, sg] = canvas(512, 640);
+        const [sc, sg] = canvas(1024, 1280);
+        sg.setTransform(2, 0, 0, 2, 0, 0);
         const sTex = tex(sc);
         const top = new Mesh(new PlaneGeometry(W, D), new MeshBasicMaterial({ map: sTex, transparent: true, toneMapped: false, depthWrite: false }));
         top.rotation.x = -PI / 2; top.position.y = .019;
@@ -400,15 +516,15 @@ function build({ stage, track, reduced = false }) {
         g.add(monitor);
         const bezel = new Mesh(new ExtrudeGeometry(roundRect(3.9, 2.45, .14), { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 3, curveSegments: 6 }), bodyMat(C.body2));
         bezel.position.z = -.06;
-        const back = new Mesh(new BoxGeometry(3.3, 1.9, .26), bodyMat(C.body));
+        const back = new Mesh(rbox(3.3, 1.9, .26, .08), bodyMat(C.body));
         back.position.z = -.24;
         const eB = addEdges(bezel), eK = addEdges(back, C.accent2, .14);
         monitor.add(bezel, back);
         appear(monitor, .14, .21, { edges: [eB, eK] });
 
-        const neck = new Mesh(new BoxGeometry(.3, .8, .14), bodyMat(C.body2));
+        const neck = new Mesh(rbox(.3, .8, .14, .05), bodyMat(C.body2, { metalness: .7, roughness: .3 }));
         neck.position.set(0, .42, -.26);
-        const base = new Mesh(new BoxGeometry(1.4, .06, .85), bodyMat(C.body2));
+        const base = new Mesh(rbox(1.4, .06, .85, .028), bodyMat(C.body2, { metalness: .7, roughness: .3 }));
         base.position.set(0, .03, -.2);
         const stand = new Group();
         stand.add(neck, base);
@@ -419,10 +535,10 @@ function build({ stage, track, reduced = false }) {
         // teclado com teclas de verdade
         const kb = new Group();
         kb.position.set(0, .05, 1.35);
-        const kbBody = new Mesh(new BoxGeometry(2.7, .08, .9), bodyMat(C.body2));
+        const kbBody = new Mesh(rbox(2.7, .08, .9, .035), bodyMat(C.body2, { metalness: .6, roughness: .32 }));
         const eKb = addEdges(kbBody, C.accent2, .2);
         kb.add(kbBody);
-        const keys = new InstancedMesh(new BoxGeometry(.16, .05, .15), bodyMat(0x232c3f, { roughness: .6 }), 13 * 4);
+        const keys = new InstancedMesh(new RoundedBoxGeometry(.16, .05, .15, 2, .02), bodyMat(0x2b3550, { metalness: .2, roughness: .55, clearcoat: 0 }), 13 * 4);
         const d = new Object3D();
         for (let r = 0, n = 0; r < 4; r++) for (let k = 0; k < 13; k++, n++) {
             d.position.set(-1.15 + k * .19 + (r % 2) * .05, .06, -.29 + r * .19);
@@ -433,12 +549,22 @@ function build({ stage, track, reduced = false }) {
         appear(kb, .23, .28, { drop: 1, edges: [eKb], rest: .2 });
 
         // tela: editor desenhado em canvas
-        const [cc, cg] = canvas(1024, 614);
+        const [cc, cg] = canvas(1536, 921);
+        cg.setTransform(1.5, 0, 0, 1.5, 0, 0);
         const cTex = tex(cc);
         const scrMat = new MeshBasicMaterial({ map: cTex, toneMapped: false });
         const scr = new Mesh(new PlaneGeometry(SW, SH), scrMat);
         scr.position.z = .1;
         monitor.add(scr);
+        const [gc, gg] = canvas(512, 320);
+        const gl = gg.createLinearGradient(0, 0, 512, 320);
+        gl.addColorStop(0, 'rgba(255,255,255,0)'); gl.addColorStop(.38, 'rgba(255,255,255,.07)');
+        gl.addColorStop(.46, 'rgba(255,255,255,.015)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+        gg.fillStyle = gl; gg.fillRect(0, 0, 512, 320);
+        const glass = new Mesh(new PlaneGeometry(SW, SH), new MeshBasicMaterial({ map: tex(gc), transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false }));
+        glass.position.z = .106;
+        monitor.add(glass);
+        parts.push(p => { glass.visible = scr.visible; });
         screenLight.position.set(0, 2.1, 1.6);
         g.add(screenLight);
 
@@ -544,8 +670,8 @@ function build({ stage, track, reduced = false }) {
             m.position.set(x, y, 0);
             g.add(m);
             appear(m, a, b);
-            const h = new Sprite(new SpriteMaterial({ map: glowT, color, transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: .55 }));
-            h.scale.setScalar(r * 6); m.add(h);
+            const h = new Sprite(new SpriteMaterial({ map: glowT, color, transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: .3 }));
+            h.scale.setScalar(r * 5); m.add(h);
         };
         commit(-2.2, Y, .14, C.accent, .46, .48);
         commit(-1.4, Y, .14, C.accent, .47, .49);
@@ -586,7 +712,7 @@ function build({ stage, track, reduced = false }) {
             const out = li === 2;
             const m = new Mesh(new SphereGeometry(out ? .17 : .13, 32, 20), nodeMat(out ? C.green : C.accent));
             m.position.copy(v);
-            const h = new Sprite(new SpriteMaterial({ map: glowT, color: out ? C.green : C.accent2, transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: .5 }));
+            const h = new Sprite(new SpriteMaterial({ map: glowT, color: out ? C.green : C.accent2, transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: .28 }));
             h.scale.setScalar(out ? 1.1 : .85); m.add(h);
             net.add(m);
             appear(m, nodeWin[li][0] + i * .004, nodeWin[li][1] + i * .004);
@@ -613,11 +739,11 @@ function build({ stage, track, reduced = false }) {
             return { s, e: signals[(i * 5) % signals.length], o: i / 7 };
         });
         const halo = new Sprite(new SpriteMaterial({ map: glowT, color: C.accent, transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: 0 }));
-        halo.scale.setScalar(5.2); halo.position.set(0, 0, -.6);
+        halo.scale.setScalar(3.6); halo.position.set(0, 0, -.6);
         net.add(halo);
         parts.push((p, time) => {
             const built = win(p, .63, .66);
-            halo.material.opacity = .45 * easeOut(win(p, .60, .66));
+            halo.material.opacity = .16 * easeOut(win(p, .60, .66));
             sigM.opacity = built;
             net.rotation.y = Math.sin(time * .45) * .38 * built;
             for (const q of sig) {
@@ -641,7 +767,8 @@ function build({ stage, track, reduced = false }) {
         wrap.position.set(px, 1.55, pz);
         scene.add(wrap);
         bobbers.push([wrap, 0, 1.55]);
-        const mat = new MeshStandardMaterial({ color: 0x5677b3, emissive: 0x0c1a36, roughness: .7, metalness: 0 });
+        const mat = new MeshPhysicalMaterial({ color: 0x5677b3, emissive: 0x0c1a36, roughness: .72, metalness: 0,
+            sheen: 1, sheenColor: new Color(0xb4d0ff), sheenRoughness: .45 });
         const puffs = [[-.85, -.1, 0, .58, .68], [-.3, .22, -.1, .74, .69], [.35, .32, -.05, .82, .70], [.9, -.05, 0, .6, .715],
             [.4, -.2, .32, .56, .725], [-.35, -.2, .32, .56, .735], [0, -.05, -.4, .62, .745]];
         puffs.forEach(([x, y, z, r, a]) => {
@@ -681,7 +808,7 @@ function build({ stage, track, reduced = false }) {
         wrap.position.set(px, 0, pz);
         scene.add(wrap);
         bobbers.push([wrap, 1.5, 0]);
-        const rack = new Mesh(new BoxGeometry(1.55, 2.45, 1.3), bodyMat(0x2a3550, { metalness: .35, roughness: .42 }));
+        const rack = new Mesh(rbox(1.55, 2.45, 1.3, .07, 4), bodyMat(0x2a3550, { metalness: .4, roughness: .38 }));
         rack.position.y = 1.225;
         const eR = addEdges(rack);
         const strip = new Mesh(new BoxGeometry(1.2, .04, .02), glowMat(C.accent, 1.6));
@@ -692,7 +819,7 @@ function build({ stage, track, reduced = false }) {
         [[.6, .80, .82], [1.225, .815, .835], [1.85, .83, .85]].forEach(([y, a, b], i) => {
             const u = new Group();
             u.position.set(0, y, .7);
-            const face = new Mesh(new BoxGeometry(1.32, .6, .08), bodyMat(0x34415f, { metalness: .4, roughness: .38 }));
+            const face = new Mesh(rbox(1.32, .6, .08, .03), bodyMat(0x34415f, { metalness: .45, roughness: .34 }));
             const eU = addEdges(face, C.accent2, .22);
             const led = new Mesh(new SphereGeometry(.05, 12, 8), glowMat(C.green, 2));
             led.position.set(-.48, 0, .06);
@@ -724,7 +851,7 @@ function build({ stage, track, reduced = false }) {
         [[.23, .86, .89], [.73, .875, .905], [1.23, .89, .93]].forEach(([y, a, b], i) => {
             const disc = new Group();
             disc.position.y = y;
-            const cyl = new Mesh(new CylinderGeometry(.85, .85, .44, 56), bodyMat(i === 2 ? 0x34415f : 0x2a3550, { metalness: .6, roughness: .3 }));
+            const cyl = new Mesh(new CylinderGeometry(.85, .85, .44, 72), bodyMat(i === 2 ? 0x34415f : 0x2a3550, { metalness: .6, roughness: .28, clearcoat: .8 }));
             const ring = new Mesh(new TorusGeometry(.855, .02, 8, 72), glowMat(C.accent2, 1.2));
             ring.rotation.x = PI / 2; ring.position.y = .22;
             dbRings.push([ring.material, i]);
@@ -832,17 +959,25 @@ function build({ stage, track, reduced = false }) {
         tgt.set(cam[1], cam[2], cam[3]);
         camera.position.set(tgt.x + dist * Math.cos(el) * Math.sin(az), tgt.y + dist * Math.sin(el), tgt.z + dist * Math.cos(el) * Math.cos(az));
         camera.lookAt(tgt);
-        renderer.render(scene, camera);
+        if (post) post.render(scene, camera, time);
+        else renderer.render(scene, camera);
     }
 
     function resize() {
         const w = stage.clientWidth, h = stage.clientHeight;
         if (!w || !h) return;
         renderer.setSize(w, h, false);
+        if (post) post.setSize();
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         if (reduced) frame();
     }
+
+    scene.traverse(o => {
+        if (!o.isMesh || !o.material || !o.material.isMeshStandardMaterial || o.material.transparent) return;
+        o.castShadow = true;
+        o.receiveShadow = true;
+    });
 
     stage.appendChild(cv);
     resize();
